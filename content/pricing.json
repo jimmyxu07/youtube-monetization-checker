@@ -7,18 +7,12 @@
     {
       "label": "Start Watch monthly",
       "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "watch",
-      "provider": "stripe"
+      "primary": true
     },
     {
       "label": "Start Watch yearly",
       "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "watch-annual",
-      "provider": "stripe"
+      "primary": false
     }
   ],
   "sections": [

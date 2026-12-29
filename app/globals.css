@@ -79,8 +79,9 @@ summary:focus-visible {
 .site-header,
 .site-footer,
 .page-main {
-  width: min(var(--content), calc(100% - 2 * var(--pad)));
+  width: min(var(--ss-feature, 1200px), calc(100% - 2 * var(--ss-gutter, 1rem)));
   margin-inline: auto;
+  box-sizing: border-box;
 }
 
 .site-header {

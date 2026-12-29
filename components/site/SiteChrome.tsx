@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { AccountArea } from "@/components/AccountArea";
 import type { SiteConfig } from "@/lib/site-config";
 
 function current(pathname: string, href: string): boolean {
@@ -34,13 +33,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
             {item.label}
           </a>
         ))}
-        <span className="site-nav-account">
-          <AccountArea layout="list" />
-        </span>
       </nav>
-      <div className="site-account">
-        <AccountArea />
-      </div>
     </header>
   );
 }
