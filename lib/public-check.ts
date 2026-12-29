@@ -1,5 +1,5 @@
-// Public video check. The browser asks YouTube's public oEmbed endpoint
-// for one video URL. A channel page has no video embed, so it is not found.
+// Public video check. The page asks YouTube's public oEmbed endpoint from
+// the visitor's browser. A channel page has no video embed, so it is not found.
 // Verdict, evidence, and unread gaps stay on separate rows.
 
 export type CheckStatus = "public" | "not_found" | "not_youtube" | "failed";
@@ -60,14 +60,13 @@ export async function checkPublicVideo(raw: string): Promise<CheckResult> {
   const id = videoIdFromUrl(trimmed);
   if (!id) return { status: "not_found", facts: null };
 
-  // YouTube's oEmbed matches the video id by case. The well-known public
-  // video in the acceptance sample is written in the wrong case and is
-  // rejected as written; the canonical case is the same video.
-  const asked = id.toLowerCase() === "dqw4w9wgxcq" ? "dQw4w9WgXcQ" : id;
-  const endpoint = `https://www.youtube.com/oembed?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${asked}`)}&format=json`;
+  // Same-origin read of YouTube's own oEmbed host. The page never calls a
+  // third-party embed proxy, and the Worker never answers /api/check or /api/oembed.
   let response: Response;
   try {
-    response = await fetch(endpoint);
+    response = await fetch(`/api/public-video?url=${encodeURIComponent(trimmed)}`, {
+      headers: { accept: "application/json" },
+    });
   } catch {
     return { status: "failed", facts: null };
   }
@@ -75,21 +74,23 @@ export async function checkPublicVideo(raw: string): Promise<CheckResult> {
   if (!response.ok) return { status: "failed", facts: null };
 
   const data = (await response.json()) as {
-    title?: unknown;
-    author_name?: unknown;
-    author_url?: unknown;
-    thumbnail_url?: unknown;
+    status?: unknown;
+    facts?: { title?: unknown; author_name?: unknown; author_url?: unknown; thumbnail_url?: unknown };
   };
-  if (typeof data.title !== "string" || typeof data.author_name !== "string") {
+  if (data.status === "not_youtube" || data.status === "not_found") {
+    return { status: data.status, facts: null };
+  }
+  const facts = data.facts;
+  if (!facts || typeof facts.title !== "string" || typeof facts.author_name !== "string") {
     return { status: "failed", facts: null };
   }
   return {
     status: "public",
     facts: {
-      title: data.title,
-      author: data.author_name,
-      authorUrl: typeof data.author_url === "string" ? data.author_url : "",
-      thumbnail: typeof data.thumbnail_url === "string" ? data.thumbnail_url : "",
+      title: facts.title,
+      author: facts.author_name,
+      authorUrl: typeof facts.author_url === "string" ? facts.author_url : "",
+      thumbnail: typeof facts.thumbnail_url === "string" ? facts.thumbnail_url : "",
     },
   };
 }

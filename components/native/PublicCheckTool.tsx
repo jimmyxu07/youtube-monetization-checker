@@ -178,21 +178,35 @@ export function PublicCheckTool({ strings }: { strings: UiStrings }) {
 
       {phase === "success" || phase === "error" ? (
         <div className="brief-rows" data-tool-output="" data-shipsite-sample={sample ? "" : undefined}>
-          <p className="brief-verdict">{verdict}</p>
+          <p className="brief-verdict">
+            <span className="brief-row-label">{strings.verdict}</span>
+            {verdict}
+          </p>
           {result?.facts ? (
             <dl className="brief-facts">
-              <div>
-                <dt>{strings.title}</dt>
+              <div className="brief-evidence">
+                <dt>
+                  <span className="brief-row-label">{strings.evidence}</span>
+                  {strings.title}
+                </dt>
                 <dd>{result.facts.title}</dd>
               </div>
               <div>
                 <dt>{strings.author}</dt>
                 <dd>{result.facts.author}</dd>
               </div>
+              <div>
+                <dt>{strings.authorPage}</dt>
+                <dd>{result.facts.authorUrl}</dd>
+              </div>
+              <div>
+                <dt>{strings.thumbnail}</dt>
+                <dd>{result.facts.thumbnail}</dd>
+              </div>
             </dl>
           ) : null}
           <p className="brief-unread">
-            <span>{strings.unread}</span>
+            <span className="brief-row-label">{strings.unread}</span>
             {strings.unreadBody}
           </p>
           {sample ? <p className="check-sample" data-shipsite-sample="public-video">{strings.sample}</p> : null}

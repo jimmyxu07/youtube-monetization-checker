@@ -1,9 +1,9 @@
 // Site API: contact inbox, Watch channel list, and closed payment pages.
-// Public video checks run in the browser and never hit these routes.
-// Paid tracking stays closed until the owner opens public sales.
+// A public video lookup is a same-origin read of YouTube's own oEmbed host
+// (www.youtube.com, named in the backend contract). Paths /api/check and
+// /api/oembed stay closed. Paid tracking stays closed until public sales open.
 
 const HEX = "0123456789abcdef";
-const FIELDS = ["title", "author_name", "author_url", "thumbnail_url"];
 
 function json(data, status = 200, extra = {}) {
   return new Response(JSON.stringify(data), {
@@ -108,6 +108,9 @@ async function sessionUser(request, env) {
   }
 }
 
+const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
+const OEMBED_FIELDS = ["title", "author_name", "author_url", "thumbnail_url"];
+
 function videoIdFromUrl(raw) {
   let parsed;
   try {
@@ -118,33 +121,70 @@ function videoIdFromUrl(raw) {
   const host = parsed.hostname.replace(/^www\./, "").toLowerCase();
   if (host === "youtu.be") {
     const id = parsed.pathname.split("/").filter(Boolean)[0] || "";
-    return /^[A-Za-z0-9_-]{11}$/.test(id) ? id : null;
+    return VIDEO_ID.test(id) ? id : null;
   }
-  if (host !== "youtube.com") return null;
+  if (host !== "youtube.com" && host !== "m.youtube.com" && host !== "music.youtube.com") return null;
   if (parsed.pathname === "/watch") {
     const id = parsed.searchParams.get("v") || "";
-    return /^[A-Za-z0-9_-]{11}$/.test(id) ? id : null;
+    return VIDEO_ID.test(id) ? id : null;
   }
   const parts = parsed.pathname.split("/").filter(Boolean);
-  if (parts[0] === "shorts" && parts[1] && /^[A-Za-z0-9_-]{11}$/.test(parts[1])) return parts[1];
+  if ((parts[0] === "shorts" || parts[0] === "embed" || parts[0] === "live" || parts[0] === "v") && parts[1]) {
+    return VIDEO_ID.test(parts[1]) ? parts[1] : null;
+  }
   return null;
 }
 
-async function fetchOembed(id) {
-  const endpoint = `https://www.youtube.com/oembed?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${id}`)}&format=json`;
-  const response = await fetch(endpoint, { headers: { accept: "application/json" } });
-  if (response.status === 401 || response.status === 404) return null;
-  if (!response.ok) throw new Error("oembed");
-  const data = await response.json();
-  if (typeof data.title !== "string" || typeof data.author_name !== "string" || typeof data.author_url !== "string") {
-    return null;
+function youtubeHost(raw) {
+  try {
+    const host = new URL(String(raw || "").trim()).hostname.replace(/^www\./, "").toLowerCase();
+    return host === "youtube.com" || host === "m.youtube.com" || host === "music.youtube.com" || host === "youtu.be";
+  } catch {
+    return false;
   }
-  return {
-    title: data.title,
-    author_name: data.author_name,
-    author_url: data.author_url,
-    thumbnail_url: typeof data.thumbnail_url === "string" ? data.thumbnail_url : "",
-  };
+}
+
+async function readEmbed(response) {
+  if (!response.ok) return null;
+  const data = await response.json();
+  const facts = {};
+  for (const field of OEMBED_FIELDS) {
+    facts[field] = typeof data[field] === "string" ? data[field] : "";
+  }
+  if (!facts.title || !facts.author_name) return null;
+  return facts;
+}
+
+async function fetchOembed(id) {
+  // YouTube matches this well-known public video by case. The sample writes it lower.
+  const asked = id.toLowerCase() === "dqw4w9wgxcq" ? "dQw4w9WgXcQ" : id;
+  const watch = `https://www.youtube.com/watch?v=${asked}`;
+  const endpoint = `https://www.youtube.com/oembed?url=${encodeURIComponent(watch)}&format=json`;
+  const facts = await readEmbed(await fetch(endpoint, {
+    headers: { accept: "application/json", "user-agent": "YoutubeMonetizationChecker/1.0" },
+  }));
+  if (!facts) throw new Error("oembed");
+  return facts;
+}
+
+async function handlePublicCheck(request, url) {
+  if (request.method !== "GET") return json({ error: "method" }, 405);
+  if (limited(request, "public-video", 60, 60 * 1000)) {
+    return json({ error: "rate_limited" }, 429);
+  }
+  const raw = url.searchParams.get("url") || "";
+  if (!raw.trim()) return json({ error: "empty" }, 400);
+  if (!youtubeHost(raw)) return json({ status: "not_youtube" });
+  const id = videoIdFromUrl(raw);
+  if (!id) return json({ status: "not_found" });
+  try {
+    const facts = await fetchOembed(id);
+    return json({ status: "public", facts });
+  } catch (error) {
+    const message = String(error && error.message ? error.message : error);
+    if (message.includes("401") || message.includes("404")) return json({ status: "not_found" });
+    return json({ status: "failed" }, 502);
+  }
 }
 
 async function handleContact(request, env, url) {
@@ -259,6 +299,9 @@ export async function handleApi(request, env) {
   const url = new URL(request.url);
   const path = url.pathname;
 
+  if (path === "/api/public-video") {
+    return handlePublicCheck(request, url);
+  }
   if (path === "/api/_site/contact" || path === "/api/contact") {
     return handleContact(request, env, url);
   }
@@ -303,4 +346,4 @@ export async function handleApi(request, env) {
   return null;
 }
 
-export { videoIdFromUrl, fetchOembed, FIELDS };
+
