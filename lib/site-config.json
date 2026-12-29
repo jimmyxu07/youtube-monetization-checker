@@ -829,5 +829,12 @@
       "live_payment_keys"
     ],
     "reviewPricing": true
+  },
+  "analyticsTags": {
+    "ga4": "G-LY6WNQXSL6",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "youtubemonetizationchecker.site"
+    }
   }
 }

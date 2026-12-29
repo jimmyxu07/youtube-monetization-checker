@@ -40,10 +40,12 @@ const MEASUREMENT_SCRIPT_HOSTS = [
   "https://www.clarity.ms", "https://*.clarity.ms",
   "https://static.cloudflareinsights.com",
   "https://plausible.io",
+  "https://plausible.shipsolo.io",
 ];
 const MEASUREMENT_CONNECT_HOSTS = [
   ...MEASUREMENT_SCRIPT_HOSTS,
   "https://*.analytics.google.com", "https://www.google.com",
+  "https://analytics.google.com", "https://region1.google-analytics.com", "https://stats.g.doubleclick.net",
   "https://cloudflareinsights.com",
 ];
 
@@ -245,9 +247,17 @@ export default {
       }
     }
     const policy = headers.get("Content-Security-Policy") ?? "";
-    if (/(^|;)\s*(connect-src|script-src|default-src)\s/i.test(policy) && (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {
+    const html = (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html");
+    const restrictive = /(^|;)\s*(connect-src|script-src|default-src)\s/i.test(policy);
+    // Production always names script-src and connect-src so the analytics tags
+    // and their reporting hosts are allowed. Preview keeps the fail-open
+    // default unless a restrictive directive is already present.
+    if (html && (!preview || restrictive)) {
       const manifest = await loadCspManifest(env, request.url);
-      headers.set("Content-Security-Policy", withMeasurementHosts(policy, Array.isArray(manifest?.hosts) ? manifest.hosts : []));
+      const base = restrictive
+        ? policy
+        : `${policy}; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; connect-src 'self'`;
+      headers.set("Content-Security-Policy", withMeasurementHosts(base, Array.isArray(manifest?.hosts) ? manifest.hosts : []));
     }
     const status = permanentRedirectStatus(response.status);
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
