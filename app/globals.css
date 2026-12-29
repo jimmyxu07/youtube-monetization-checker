@@ -77,22 +77,19 @@ summary:focus-visible {
 }
 
 .site-header,
-.site-footer {
-  display: grid;
-  grid-template-columns: var(--ss-lines);
-  box-sizing: border-box;
-}
-
-.site-header > *,
-.site-footer > * {
-  grid-column: feature;
-  min-inline-size: 0;
-}
-
+.site-footer,
 .page-main {
   width: min(var(--ss-feature, 1200px), calc(100% - 2 * var(--ss-gutter, 1rem)));
   margin-inline: auto;
   box-sizing: border-box;
+}
+
+/* Section and HeroTool are full-bleed line grids. Pin them to the same
+   centered column as the header, the tool and the footer. */
+.page-main .ss-lines {
+  display: block;
+  width: 100%;
+  margin-inline: 0;
 }
 
 .site-header {

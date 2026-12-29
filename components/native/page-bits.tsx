@@ -38,7 +38,7 @@ export function renderCopy(text: string): ReactNode {
         </a>
       );
     }
-    return <span key={index}>{part}</span>;
+    return part;
   });
 }
 

@@ -293,6 +293,12 @@ export async function handleApi(request, env) {
   if (path === "/api/_site/events" && request.method === "POST") {
     return json({ ok: true });
   }
+  // Accounts are off. The kit still probes this route on every page; an unbound
+  // broker leaves it to us, and a 404 is a failed request. A boolean false says
+  // sign-in is not offered, which is the closed-sales state.
+  if (path === "/api/auth/config" && request.method === "GET") {
+    return json({ sign_in_ready: false, email_link_ready: false });
+  }
   if (path.startsWith("/api/")) return json({ error: "not_found" }, 404);
   return null;
 }

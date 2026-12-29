@@ -10,15 +10,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
   return (
     <PageShell config={config}>
       <HeroTool id="check" title={content.h1}>
-        <section
-          className="ss-tool check-frame"
-          data-capability="public-video-check"
-          data-operation="check-public-video"
-          data-state="idle"
-          aria-label={strings.pasteLabel}
-        >
-          <PublicCheckTool strings={strings} />
-        </section>
+        <PublicCheckTool strings={strings} />
       </HeroTool>
       {sections.map((section, index) => (
         <CopySection key={section.id} section={section} band={index % 2 === 1} />

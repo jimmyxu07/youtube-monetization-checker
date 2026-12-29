@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { AccountArea } from "@/components/AccountArea";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 
@@ -15,7 +14,6 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   const pathname = usePathname() || currentPath || "/";
   const [open, setOpen] = useState(false);
   const strings = uiStringsFor(config.language ?? "en");
-  const salesOpen = config.publicSalesAllowed === true && config.runtimeRequirements?.requiresBilling === true;
   return (
     <header className="site-header">
       <a className="site-brand" href="/">
@@ -37,13 +35,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
             {item.label}
           </a>
         ))}
-        <AccountArea layout="menu" pricingHref={salesOpen ? "/pricing/" : null} />
       </nav>
-      {open ? (
-        <div className="site-nav-drawer">
-          <AccountArea layout="list" pricingHref={salesOpen ? "/pricing/" : null} />
-        </div>
-      ) : null}
     </header>
   );
 }

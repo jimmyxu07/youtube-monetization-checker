@@ -18,7 +18,7 @@ export function ContactPage({ content, config }: NativeRouteProps) {
         section.id === "what-to-write" ? (
           <Section
             key={section.id}
-            id="write"
+            id={section.id}
             title={section.title}
             aside={
               include ? (

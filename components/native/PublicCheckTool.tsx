@@ -86,6 +86,8 @@ export function PublicCheckTool({ strings }: { strings: UiStrings }) {
   return (
     <div
       className="check-work"
+      data-capability="public-video-check"
+      data-operation="check"
       data-state={phase}
       data-error={phase === "error" ? "provider_error" : undefined}
     >
