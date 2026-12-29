@@ -4,11 +4,7 @@ import { CopySection, PageFaq, PageShell, renderCopy, type PageFaq as FaqItem, t
 export function PricingPage({ content, config }: NativeRouteProps) {
   const sections = (content.sections ?? []) as PageSection[];
   return (
-    <PageShell config={config}>
-      <header className="page-head">
-        <h1>{content.h1}</h1>
-        {content.heroText ? <p className="ss-lede">{renderCopy(content.heroText)}</p> : null}
-      </header>
+    <PageShell config={config} content={content}>
       {sections.map((section, index) =>
         section.id === "plans" ? (
           <section key={section.id} id={section.id} className="ss-section ss-lines">
@@ -24,15 +20,15 @@ export function PricingPage({ content, config }: NativeRouteProps) {
                 ))}
               </ul>
             ) : null}
-            <p className="ss-back">
-              <a href="/">Run a free check</a>
-            </p>
           </section>
         ) : (
           <CopySection key={section.id} section={section} band={index % 2 === 1} />
         ),
       )}
       <PageFaq items={(content.faq ?? []) as FaqItem[]} title="Plan questions" />
+      <p className="ss-back">
+        <a href="/">Run a free check</a>
+      </p>
     </PageShell>
   );
 }

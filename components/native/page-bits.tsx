@@ -77,14 +77,18 @@ export function DataTable({ table }: { table: PageTable }) {
 export function ItemList({ items }: { items: PageItem[] }) {
   if (!items.length) return null;
   return (
-    <ul className="ss-points">
-      {items.map((item) => (
-        <li key={item.title ?? item.label ?? item.body}>
-          {item.title || item.label ? <strong>{renderCopy(item.title || item.label || "")}</strong> : null}
-          {item.body || item.value ? <span>{renderCopy(item.body || item.value || "")}</span> : null}
-        </li>
-      ))}
-    </ul>
+    <div className="ss-set">
+      <ul className="ss-points">
+        {items.map((item) => (
+          <li key={item.title ?? item.label ?? item.body}>
+            <div className="ss-point">
+              {item.title || item.label ? <strong className="ss-point-title">{renderCopy(item.title || item.label || "")}</strong> : null}
+              {item.body || item.value ? <span>{renderCopy(item.body || item.value || "")}</span> : null}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -100,13 +104,29 @@ export function PageFaq({ items, title = "Questions" }: { items: PageFaq[]; titl
   );
 }
 
-export function PageShell({ config, children }: { config: SiteConfig; children: ReactNode }) {
+export function PageShell({
+  config,
+  content,
+  children,
+}: {
+  config: SiteConfig;
+  content?: { h1?: string; heroText?: string };
+  children: ReactNode;
+}) {
   return (
     <>
       <a className="ss-skip" href="#main">Skip to content</a>
       <SiteEvents />
       <SiteHeader config={config} />
-      <main id="main" className="page-main">{children}</main>
+      <main id="main" className="page-main">
+        {content?.h1 ? (
+          <header className="page-head">
+            <h1>{content.h1}</h1>
+            {content.heroText ? <p className="ss-lede">{renderCopy(content.heroText)}</p> : null}
+          </header>
+        ) : null}
+        {children}
+      </main>
       <SiteFooter config={config} />
     </>
   );
@@ -127,14 +147,18 @@ export function CopySection({
       {section.body ? <p>{renderCopy(section.body)}</p> : null}
       {section.items?.length ? <ItemList items={section.items} /> : null}
       {section.steps?.length ? (
-        <ol className="ss-steps">
-          {section.steps.map((step) => (
-            <li key={step.title}>
-              {step.title ? <strong>{renderCopy(step.title)}</strong> : null}
-              {step.body ? <span>{renderCopy(step.body)}</span> : null}
-            </li>
-          ))}
-        </ol>
+        <div className="ss-set">
+          <ol className="ss-points">
+            {section.steps.map((step) => (
+              <li key={step.title}>
+                <div className="ss-point">
+                  {step.title ? <strong className="ss-point-title">{renderCopy(step.title)}</strong> : null}
+                  {step.body ? <span>{renderCopy(step.body)}</span> : null}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       ) : null}
       {section.table ? <DataTable table={section.table} /> : null}
     </Section>

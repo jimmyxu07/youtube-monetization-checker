@@ -9,11 +9,7 @@ export function ContactPage({ content, config }: NativeRouteProps) {
   const sections = (content.sections ?? []) as PageSection[];
   const include = sections.find((section) => section.id === "what-to-write");
   return (
-    <PageShell config={config}>
-      <header className="page-head">
-        <h1>{content.h1}</h1>
-        {content.heroText ? <p className="ss-lede">{renderCopy(content.heroText)}</p> : null}
-      </header>
+    <PageShell config={config} content={content}>
       {sections.map((section, index) =>
         section.id === "what-to-write" ? (
           <Section
