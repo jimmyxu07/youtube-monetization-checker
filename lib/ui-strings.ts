@@ -18,6 +18,7 @@ export type UiStrings = {
   unreadBody: string;
   sample: string;
   trySample: string;
+  sampleCredit: string;
   again: string;
   salesClosed: string;
   backToCheck: string;
@@ -54,6 +55,7 @@ const en: UiStrings = {
   unreadBody: "Watch hours, Shorts views, subscriber count, and whether ads are serving are not on a public embed.",
   sample: "Sample",
   trySample: "Try the sample video",
+  sampleCredit: "Public video: Rick Astley, Never Gonna Give You Up",
   again: "Check another",
   salesClosed: "Paid tracking is not on sale yet. The public check stays free.",
   backToCheck: "Check a public video",

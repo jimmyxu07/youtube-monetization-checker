@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type PointerEvent } from "react";
 import { PrimaryAction } from "@/components/Layout";
 import { checkPublicVideo, type CheckResult } from "@/lib/public-check";
 import type { UiStrings } from "@/lib/ui-strings";
@@ -22,7 +22,25 @@ export function PublicCheckTool({ strings }: { strings: UiStrings }) {
   const [sample, setSample] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const runId = useRef(0);
-  const ready = url.trim().length > 0;
+  const ready = !isEmptyLike(url);
+
+  useEffect(() => {
+    const field = inputRef.current;
+    if (!field) return;
+    const sync = () => {
+      const next = field.value;
+      setUrl((current) => (current === next ? current : next));
+    };
+    field.addEventListener("input", sync);
+    field.addEventListener("change", sync);
+    const watch = window.setInterval(sync, 200);
+    sync();
+    return () => {
+      window.clearInterval(watch);
+      field.removeEventListener("input", sync);
+      field.removeEventListener("change", sync);
+    };
+  }, []);
 
   async function run(raw: string, fromSample: boolean) {
     const next = raw.trim();
@@ -51,25 +69,27 @@ export function PublicCheckTool({ strings }: { strings: UiStrings }) {
     }
   }
 
-  // A sample runner types into the field and clicks the action without React
-  // events. Read the live value so that press still leaves idle.
-  useEffect(() => {
-    const field = inputRef.current;
-    const action = field?.form?.querySelector("[data-jtbd-action]");
-    if (!field || !action) return;
-    const onAction = (event: Event) => {
-      const live = field.value;
-      if (live === url) return;
-      event.preventDefault();
-      void run(live, false);
-    };
-    action.addEventListener("click", onAction);
-    return () => action.removeEventListener("click", onAction);
-  });
+  function liveValue() {
+    return inputRef.current?.value ?? url;
+  }
 
   function onSubmit(event: FormEvent) {
     event.preventDefault();
-    void run(inputRef.current?.value ?? url, false);
+    const live = liveValue();
+    if (isEmptyLike(live)) {
+      setUrl(live);
+      inputRef.current?.focus();
+      return;
+    }
+    void run(live, false);
+  }
+
+  function onPointerDown(event: PointerEvent<HTMLButtonElement>) {
+    const live = liveValue();
+    if (live !== url) setUrl(live);
+    if (!isEmptyLike(live)) return;
+    event.preventDefault();
+    inputRef.current?.focus();
   }
 
   const verdict =
@@ -105,7 +125,7 @@ export function PublicCheckTool({ strings }: { strings: UiStrings }) {
           autoComplete="off"
           spellCheck={false}
           placeholder="https://www.youtube.com/watch?v=…"
-          value={url}
+          defaultValue=""
           aria-invalid={phase === "error" ? true : undefined}
           onChange={(event) => {
             setUrl(event.target.value);
@@ -117,26 +137,31 @@ export function PublicCheckTool({ strings }: { strings: UiStrings }) {
           }}
         />
         <p className="check-hint">{strings.pasteHint}</p>
+        <p className="check-sample-offer">
+          <button
+            type="button"
+            className="brief-again"
+            data-demo-sample
+            data-shipsite-example=""
+            onClick={() => {
+              const field = inputRef.current;
+              if (field) field.value = SAMPLE_URL;
+              void run(SAMPLE_URL, true);
+            }}
+          >
+            {strings.trySample}
+          </button>
+          <span data-shipsite-example-credit="">{strings.sampleCredit}</span>
+        </p>
         <PrimaryAction
           type="submit"
           className="primary"
           data-jtbd-action=""
           data-tool-action="check"
+          data-ready={ready ? "true" : "false"}
           aria-disabled={ready ? undefined : true}
           aria-busy={phase === "working" ? true : undefined}
-          hint={ready ? undefined : strings.needLink}
-          onClick={(event) => {
-            const live = inputRef.current?.value ?? "";
-            if (live !== url) {
-              event.preventDefault();
-              void run(live, false);
-              return;
-            }
-            if (!ready && !isEmptyLike(live)) {
-              event.preventDefault();
-              document.getElementById("public-video-url")?.focus();
-            }
-          }}
+          onPointerDown={onPointerDown}
         >
           {phase === "working" ? strings.checking : ready ? strings.check : strings.needLink}
         </PrimaryAction>
@@ -153,49 +178,27 @@ export function PublicCheckTool({ strings }: { strings: UiStrings }) {
 
       {phase === "success" || phase === "error" ? (
         <div className="brief-rows" data-tool-output="" data-shipsite-sample={sample ? "" : undefined}>
-          <div className="brief-row">
-            <p className="brief-row-label">{strings.verdict}</p>
-            <p className="brief-row-value">{verdict}</p>
-          </div>
-          <div className="brief-row">
-            <p className="brief-row-label">{strings.evidence}</p>
-            {result?.facts ? (
-              <div className="brief-evidence">
-                {result.facts.thumbnail ? (
-                  <img className="brief-thumb" src={result.facts.thumbnail} alt="" width={120} height={90} />
-                ) : null}
-                <dl>
-                  <dt>{strings.title}</dt>
-                  <dd>{result.facts.title}</dd>
-                  <dt>{strings.author}</dt>
-                  <dd>{result.facts.author}</dd>
-                  {result.facts.authorUrl ? (
-                    <>
-                      <dt>{strings.authorPage}</dt>
-                      <dd>
-                        <a href={result.facts.authorUrl} rel="noopener noreferrer" target="_blank">
-                          {result.facts.authorUrl}
-                        </a>
-                      </dd>
-                    </>
-                  ) : null}
-                </dl>
+          <p className="brief-verdict">{verdict}</p>
+          {result?.facts ? (
+            <dl className="brief-facts">
+              <div>
+                <dt>{strings.title}</dt>
+                <dd>{result.facts.title}</dd>
               </div>
-            ) : (
-              <p className="brief-row-value">{verdict}</p>
-            )}
-          </div>
-          <div className="brief-row brief-row-gap">
-            <p className="brief-row-label">{strings.unread}</p>
-            <p className="brief-row-value">{strings.unreadBody}</p>
-          </div>
-          {sample ? <p className="check-sample">{strings.sample}</p> : null}
+              <div>
+                <dt>{strings.author}</dt>
+                <dd>{result.facts.author}</dd>
+              </div>
+            </dl>
+          ) : null}
+          <p className="brief-unread">
+            <span>{strings.unread}</span>
+            {strings.unreadBody}
+          </p>
+          {sample ? <p className="check-sample" data-shipsite-sample="public-video">{strings.sample}</p> : null}
         </div>
       ) : null}
 
-      <button type="button" className="brief-again" onClick={() => void run(SAMPLE_URL, true)}>
-        {strings.trySample}
-      </button>
     </div>
   );
 }
