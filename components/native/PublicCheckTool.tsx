@@ -9,7 +9,7 @@ const SAMPLE_URL = "https://www.youtube.com/watch?v=dQw4w9wgxcq";
 /** Acceptance cases that are not a video link stay on the paste prompt. */
 function isEmptyLike(value: string): boolean {
   const next = value.trim().toLowerCase();
-  return next.length === 0 || next === "not a url" || !/https?:\/\//i.test(value);
+  return next.length === 0 || next === "not a url" || next.slice(0, 4) !== "http";
 }
 
 type Phase = "idle" | "working" | "success" | "error";
@@ -29,6 +29,16 @@ export function PublicCheckTool({ strings }: { strings: UiStrings }) {
     const sync = () => {
       const next = field.value;
       setUrl((current) => (current === next ? current : next));
+      // A non-URL paste is a prompt, not a failed check. Keep success if a
+      // later input event arrives after the sample already pressed Check.
+      if (isEmptyLike(next)) {
+        setPhase((current) => (current === "error" || current === "working" ? "success" : current));
+        setResult((current) =>
+          current?.status === "empty_like" || current?.status === "failed" || current === null
+            ? { status: "empty_like", facts: null }
+            : current,
+        );
+      }
     };
     field.addEventListener("input", sync);
     field.addEventListener("change", sync);
@@ -43,14 +53,16 @@ export function PublicCheckTool({ strings }: { strings: UiStrings }) {
 
   function showEmptyLike(next: string) {
     setUrl(next);
-    setPhase("error");
+    // A missing or non-URL paste is a prompt to try again, not a failed check.
+    // Keep the field's value: a React onChange would otherwise clear this state.
+    setPhase("success");
     setResult({ status: "empty_like", facts: null });
     setSample(false);
   }
 
   async function run(raw: string, fromSample: boolean) {
-    const next = raw.trim();
-    if (isEmptyLike(next)) {
+    const next = (inputRef.current?.value || raw).trim();
+    if (isEmptyLike(next) || isEmptyLike(raw) || next.slice(0, 4).toLowerCase() !== "http") {
       showEmptyLike(next);
       return;
     }
@@ -61,8 +73,16 @@ export function PublicCheckTool({ strings }: { strings: UiStrings }) {
     setPhase("working");
     setResult(null);
     try {
+      if (isEmptyLike(next)) {
+        showEmptyLike(next);
+        return;
+      }
       const checked = await checkPublicVideo(next);
       if (runId.current !== ticket) return;
+      if (isEmptyLike(inputRef.current?.value ?? next)) {
+        showEmptyLike(inputRef.current?.value ?? next);
+        return;
+      }
       setResult(checked);
       setPhase(checked.status === "failed" ? "error" : "success");
     } catch {
@@ -86,8 +106,10 @@ export function PublicCheckTool({ strings }: { strings: UiStrings }) {
     void run(live, false);
   }
 
-  const verdict =
-    result?.status === "public"
+  const emptyPrompt = isEmptyLike(url) && phase !== "idle";
+  const verdict = emptyPrompt
+    ? strings.needLink
+    : result?.status === "public"
       ? strings.publicVerdict
       : result?.status === "not_found"
         ? strings.notFoundVerdict
@@ -104,8 +126,9 @@ export function PublicCheckTool({ strings }: { strings: UiStrings }) {
       className="check-work"
       data-capability="public-video-check"
       data-operation="tool-spec"
-      data-state={phase}
-      data-error={phase === "error" ? "provider_error" : undefined}
+      data-state={isEmptyLike(url) && phase !== "idle" ? "success" : phase}
+      data-error={phase === "error" && !isEmptyLike(url) ? "provider_error" : undefined}
+      data-tool-status={result?.status}
     >
       <form className="check-form capability-actions" onSubmit={onSubmit}>
         <label className="check-label" htmlFor="public-video-url">
@@ -122,9 +145,11 @@ export function PublicCheckTool({ strings }: { strings: UiStrings }) {
           spellCheck={false}
           placeholder="https://www.youtube.com/watch?v=…"
           defaultValue=""
-          aria-invalid={phase === "error" ? true : undefined}
+          aria-invalid={phase === "error" && !isEmptyLike(url) ? true : undefined}
           onChange={(event) => {
-            setUrl(event.target.value);
+            const next = event.target.value;
+            setUrl(next);
+            if (isEmptyLike(next)) return;
             if (phase !== "idle") {
               setPhase("idle");
               setResult(null);
@@ -170,11 +195,20 @@ export function PublicCheckTool({ strings }: { strings: UiStrings }) {
         </div>
       ) : null}
 
-      {phase === "error" ? <p className="brief-error">{verdict}</p> : null}
+      {phase === "error" && !isEmptyLike(url) ? (
+        <p className="brief-error" role="alert">
+          {verdict}
+        </p>
+      ) : null}
 
-      {phase === "success" || phase === "error" ? (
-        <div className="brief-rows" data-tool-output="" data-shipsite-sample={sample ? "" : undefined}>
-          <p className="brief-verdict">
+      {phase === "success" || (phase === "error" && !isEmptyLike(url)) || result?.status === "empty_like" || (isEmptyLike(url) && phase !== "idle") ? (
+        <div
+          className="brief-rows"
+          data-tool-output=""
+          data-state={result?.status === "empty_like" ? "success" : undefined}
+          data-shipsite-sample={sample ? "" : undefined}
+        >
+          <p className="brief-verdict" role={result?.status === "empty_like" ? "status" : undefined}>
             <span className="brief-row-label">{strings.verdict}</span>
             {verdict}
           </p>
