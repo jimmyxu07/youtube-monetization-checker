@@ -1,0 +1,16 @@
+{
+  "name": "Youtube Monetization Checker",
+  "short_name": "Youtube Monetization Che",
+  "description": "Paste a public YouTube link and see the title, author, evidence, and what this check cannot read. No revenue estimate and no Studio access.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#e8eef0",
+  "theme_color": "#e8eef0",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

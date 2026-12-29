@@ -1,0 +1,189 @@
+{
+  "title": "Youtube Monetization Checker vs VideoTrends",
+  "description": "Where VideoTrends is the stronger youtube monetization checker, and what this public video check will not copy.",
+  "h1": "VideoTrends",
+  "heroText": "VideoTrends publishes a free youtube monetization checker for public channels. Start with where that tool is stronger, then read what this site does instead.",
+  "ctas": [
+    {
+      "label": "Run a public check",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See Watch pricing",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "where-they-are-stronger",
+      "title": "Where VideoTrends is stronger",
+      "body": "Their checker is built for a channel, not one video. On that job it is the stronger tool. Read as of 29 Dec 2026 on [VideoTrends](https://videotrends.io/tools/youtube-monetization-checker).",
+      "items": [
+        {
+          "title": "A channel, not one video",
+          "body": "You can paste a channel URL, an @handle, or a channel id. This site accepts one public video URL and returns a not-found row for a channel URL."
+        },
+        {
+          "title": "Subscriber count, hours estimated",
+          "body": "They show the subscriber count YouTube publishes. Watch hours are their estimate, and they say the real figure stays in Studio."
+        },
+        {
+          "title": "Free, with no account",
+          "body": "Their page says the check is free, needs no account, and has no usage limit. This site's free check is one video at a time."
+        },
+        {
+          "title": "A dated rule note",
+          "body": "Their 21 Sep 2026 article names 1 February 2027 as a date for partner-path changes. That date is theirs to explain, not a ruling from this site."
+        }
+      ]
+    },
+    {
+      "id": "same-job",
+      "title": "The job this page does",
+      "body": "Paste a public video URL on the [youtube monetization checker](/). You get the public title, author, author URL, and thumbnail, or a not-found state for a channel URL.",
+      "steps": [
+        {
+          "title": "Verdict",
+          "body": "One row states what the public page supports, and what it does not."
+        },
+        {
+          "title": "Evidence",
+          "body": "One row lists the public fields the check actually received."
+        },
+        {
+          "title": "Unread gap",
+          "body": "One row names the channel facts a public video page never includes."
+        }
+      ],
+      "table": {
+        "caption": "One public video against their channel check",
+        "columns": [
+          "Question",
+          "This site",
+          "VideoTrends"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Input",
+              "One public video URL",
+              "A public channel URL, @handle, or channel id"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "cmp-input",
+            "evidenceRefs": [
+              "ev_117"
+            ],
+            "observedAt": "2026-12-29",
+            "sourceUrl": "https://videotrends.io/tools/youtube-monetization-checker"
+          },
+          {
+            "cells": [
+              "Public record",
+              "Title, author, author URL, thumbnail",
+              "Subscriber count, plus an estimated watch-hour figure"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "cmp-record",
+            "evidenceRefs": [
+              "ev_117"
+            ],
+            "observedAt": "2026-12-29",
+            "sourceUrl": "https://videotrends.io/tools/youtube-monetization-checker"
+          },
+          {
+            "cells": [
+              "Account",
+              "Sign-in only for Watch",
+              "Their checker page says no account is required"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "cmp-account",
+            "evidenceRefs": [
+              "ev_117"
+            ],
+            "observedAt": "2026-12-29",
+            "sourceUrl": "https://videotrends.io/tools/youtube-monetization-checker"
+          }
+        ],
+        "lastCheckedAt": "2026-12-29"
+      }
+    },
+    {
+      "id": "what-we-do-not-copy",
+      "title": "What this site will not copy",
+      "body": "This site will not turn a public video page into a channel report, and it will not treat another site's article as YouTube's own announcement.",
+      "items": [
+        {
+          "title": "No copied estimate",
+          "body": "Their watch-hour figure depends on a retention rate the visitor sets. This check does not return public watch hours or a subscriber count."
+        },
+        {
+          "title": "Watch stays a save list",
+          "body": "Watch is $4.99 a month or $39 a year, with 600 checks a month and 25 saved channels. It still reads public video data only."
+        },
+        {
+          "title": "YouTube's rules stay theirs",
+          "body": "Fan funding and partner access follow YouTube, including Community Guidelines. A third-party row cannot grant them. Read the [terms](/terms/) before you treat a row as a decision."
+        },
+        {
+          "title": "Their date, their article",
+          "body": "1 February 2027 appears in the [VideoTrends requirements article](https://videotrends.io/blog/youtube-monetization-requirements), published 21 Sep 2026. YouTube's help pages were not readable here, so this site does not call that date an official announcement."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I use VideoTrends instead?",
+      "answer": "Use VideoTrends when you need a public channel's subscriber count or their estimated watch-hour figure. Use this page when you have one public video URL and want the public record plus the gap."
+    },
+    {
+      "question": "Does Watch match their free channel check?",
+      "answer": "No. Watch stores 25 channels and can email 4 alerts per channel a month. It still checks public video data. It does not return a subscriber count."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Youtube Monetization Checker vs VideoTrends",
+        "url": "https://site.example/compare/videotrends/",
+        "author": {
+          "@type": "Organization",
+          "name": "Youtube Monetization Checker",
+          "url": "https://site.example/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Youtube Monetization Checker",
+          "url": "https://site.example/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Should I use VideoTrends instead?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use VideoTrends when you need a public channel's subscriber count or their estimated watch-hour figure. Use this page when you have one public video URL and want the public record plus the gap."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Watch match their free channel check?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Watch stores 25 channels and can email 4 alerts per channel a month. It still checks public video data. It does not return a subscriber count."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

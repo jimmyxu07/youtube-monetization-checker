@@ -1,0 +1,4 @@
+// The site's own visual recipe. PageRenderer links it in every page's <head>.
+// Palette and type from the approved direction: cool paper, deep teal ink,
+// the check button in that same teal. No amber, no rust, no indigo.
+export const recipeStyles: string = ":root{--background:#e8eef0;--surface:#f7fbfb;--text:#142026;--accent:#0c4a52;--secondary:#5c4632;--on-accent:#f7fbfb;--line:#c5d2d6;--radius:8px;--heading-font:\\\"Petrona\\\",Georgia,serif;--font:\\\"Atkinson Hyperlegible\\\",\\\"Segoe UI\\\",sans-serif;--muted:#3e555c;--gap-row:#d5e0e3;}html,body{background:var(--background);color:var(--text);font-family:var(--font);}h1,h2,h3{font-family:var(--heading-font);font-weight:600;letter-spacing:0;}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}";

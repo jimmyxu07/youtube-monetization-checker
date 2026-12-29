@@ -1,0 +1,12 @@
+{
+  "available": [
+    "/images/entities/checks-per-month.svg",
+    "/images/entities/saved-channels.svg",
+    "/images/entities/alert-emails-per-channel-per-month.svg",
+    "/images/entities/saves-per-month.svg",
+    "/images/entities/cmp-input.svg",
+    "/images/entities/cmp-record.svg",
+    "/images/entities/cmp-account.svg"
+  ],
+  "missing": []
+}

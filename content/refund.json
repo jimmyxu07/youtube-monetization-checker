@@ -1,0 +1,116 @@
+{
+  "title": "Youtube Monetization Checker refund policy",
+  "description": "How to cancel Watch, and which charges Youtube Monetization Checker refunds.",
+  "h1": "Refund",
+  "heroText": "Watch is the only paid plan. Cancel from your account and the period you already paid runs to its end. Write through the contact form if a charge was taken twice.",
+  "ctas": [
+    {
+      "label": "Write about a charge",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-you-paid-for",
+      "title": "What a charge covers",
+      "body": "A Watch charge pays for that billing period's checks, saved channels, and alert emails. The price and the counts sit on the cards below.",
+      "items": [
+        {
+          "title": "Monthly",
+          "body": "$4.99 buys one month: 600 checks, 25 saved channels, 25 saves, and 4 alert emails per channel."
+        },
+        {
+          "title": "Yearly",
+          "body": "$39 buys one year of the same monthly limits. It is not a larger allowance."
+        },
+        {
+          "title": "Free check",
+          "body": "The public video check is not a purchase. There is nothing to refund on a check you ran without Watch."
+        }
+      ]
+    },
+    {
+      "id": "cancel-and-refund",
+      "title": "Cancel and refund",
+      "body": "Cancel Watch and you keep the paid period through its end date. The next renewal does not run.",
+      "items": [
+        {
+          "title": "How to ask",
+          "body": "Use the [contact form](/contact/). Include the email on the account, the date of the charge, and the amount you expected."
+        },
+        {
+          "title": "Duplicate charge",
+          "body": "A charge taken twice for the same period is refunded to the original payment method."
+        },
+        {
+          "title": "After you cancel",
+          "body": "A renewal that still runs after a cancel the site failed to stop is refunded the same way."
+        },
+        {
+          "title": "Nothing else promised",
+          "body": "This page states those two cases only. It does not add a satisfaction window or a partial refund for unused checks."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I cancel Watch and keep this month?",
+      "answer": "Yes. Cancel and the plan stays active until the end of the period you already paid. The next renewal does not run."
+    },
+    {
+      "question": "Which charges are refunded?",
+      "answer": "A duplicate charge, and a renewal that still ran after a cancel the site failed to stop. Unused checks inside a period you opened are not a separate refund."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund",
+    "url": "https://site.example/refund/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Youtube Monetization Checker",
+      "url": "https://site.example/"
+    },
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Refund",
+        "url": "https://site.example/refund/",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Youtube Monetization Checker",
+          "url": "https://site.example/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Youtube Monetization Checker",
+          "url": "https://site.example/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I cancel Watch and keep this month?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Cancel and the plan stays active until the end of the period you already paid. The next renewal does not run."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which charges are refunded?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A duplicate charge, and a renewal that still ran after a cancel the site failed to stop. Unused checks inside a period you opened are not a separate refund."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
