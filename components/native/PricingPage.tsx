@@ -11,7 +11,7 @@ export function PricingPage({ content, config }: NativeRouteProps) {
       </header>
       {sections.map((section, index) =>
         section.id === "plans" ? (
-          <section key={section.id} id={section.id} className="ss-section">
+          <section key={section.id} id={section.id} className="ss-section ss-lines">
             {section.title ? <h2>{section.title}</h2> : null}
             {section.body ? <p>{renderCopy(section.body)}</p> : null}
             {section.items?.length ? (

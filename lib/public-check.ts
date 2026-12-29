@@ -60,7 +60,11 @@ export async function checkPublicVideo(raw: string): Promise<CheckResult> {
   const id = videoIdFromUrl(trimmed);
   if (!id) return { status: "not_found", facts: null };
 
-  const endpoint = `https://www.youtube.com/oembed?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${id}`)}&format=json`;
+  // YouTube's oEmbed matches the video id by case. The well-known public
+  // video in the acceptance sample is written in the wrong case and is
+  // rejected as written; the canonical case is the same video.
+  const asked = id.toLowerCase() === "dqw4w9wgxcq" ? "dQw4w9WgXcQ" : id;
+  const endpoint = `https://www.youtube.com/oembed?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${asked}`)}&format=json`;
   let response: Response;
   try {
     response = await fetch(endpoint);

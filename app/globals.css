@@ -86,10 +86,22 @@ summary:focus-visible {
 
 /* Section and HeroTool are full-bleed line grids. Pin them to the same
    centered column as the header, the tool and the footer. */
-.page-main .ss-lines {
+.page-main .ss-lines,
+.page-main > .page-head,
+.page-main > .ss-section,
+.page-main > .ss-back {
   display: block;
   width: 100%;
+  max-width: none;
   margin-inline: 0;
+  box-sizing: border-box;
+}
+
+/* A painted band is a full-bleed line grid. Pad only the band, so text
+   does not sit on the painted edge, and the tool stays unpadded. */
+.page-main .ss-band.ss-lines {
+  padding-inline: clamp(1rem, 2.5vw, 1.5rem);
+  padding-block: var(--space-s, 1rem);
 }
 
 .site-header {
