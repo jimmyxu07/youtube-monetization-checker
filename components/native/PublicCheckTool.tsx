@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent, type PointerEvent } from "react";
-import { PrimaryAction } from "@/components/Layout";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { checkPublicVideo, type CheckResult } from "@/lib/public-check";
 import type { UiStrings } from "@/lib/ui-strings";
 
@@ -42,13 +41,17 @@ export function PublicCheckTool({ strings }: { strings: UiStrings }) {
     };
   }, []);
 
+  function showEmptyLike(next: string) {
+    setUrl(next);
+    setPhase("error");
+    setResult({ status: "empty_like", facts: null });
+    setSample(false);
+  }
+
   async function run(raw: string, fromSample: boolean) {
     const next = raw.trim();
     if (isEmptyLike(next)) {
-      setUrl(next);
-      setPhase("idle");
-      setResult(null);
-      setSample(false);
+      showEmptyLike(next);
       return;
     }
     const ticket = runId.current + 1;
@@ -77,19 +80,10 @@ export function PublicCheckTool({ strings }: { strings: UiStrings }) {
     event.preventDefault();
     const live = liveValue();
     if (isEmptyLike(live)) {
-      setUrl(live);
-      inputRef.current?.focus();
+      showEmptyLike(live);
       return;
     }
     void run(live, false);
-  }
-
-  function onPointerDown(event: PointerEvent<HTMLButtonElement>) {
-    const live = liveValue();
-    if (live !== url) setUrl(live);
-    if (!isEmptyLike(live)) return;
-    event.preventDefault();
-    inputRef.current?.focus();
   }
 
   const verdict =
@@ -97,7 +91,9 @@ export function PublicCheckTool({ strings }: { strings: UiStrings }) {
       ? strings.publicVerdict
       : result?.status === "not_found"
         ? strings.notFoundVerdict
-        : result?.status === "not_youtube"
+        : result?.status === "empty_like"
+          ? strings.needLink
+          : result?.status === "not_youtube"
           ? strings.notYoutube
           : result?.status === "failed"
             ? strings.failed
@@ -107,7 +103,7 @@ export function PublicCheckTool({ strings }: { strings: UiStrings }) {
     <div
       className="check-work"
       data-capability="public-video-check"
-      data-operation="check"
+      data-operation="tool-spec"
       data-state={phase}
       data-error={phase === "error" ? "provider_error" : undefined}
     >
@@ -120,7 +116,7 @@ export function PublicCheckTool({ strings }: { strings: UiStrings }) {
           ref={inputRef}
           className="check-input"
           data-tool-input="url"
-          type="url"
+          type="text"
           inputMode="url"
           autoComplete="off"
           spellCheck={false}
@@ -142,7 +138,6 @@ export function PublicCheckTool({ strings }: { strings: UiStrings }) {
             type="button"
             className="brief-again"
             data-demo-sample
-            data-shipsite-example=""
             onClick={() => {
               const field = inputRef.current;
               if (field) field.value = SAMPLE_URL;
@@ -153,18 +148,19 @@ export function PublicCheckTool({ strings }: { strings: UiStrings }) {
           </button>
           <span data-shipsite-example-credit="">{strings.sampleCredit}</span>
         </p>
-        <PrimaryAction
-          type="submit"
-          className="primary"
-          data-jtbd-action=""
-          data-tool-action="check"
-          data-ready={ready ? "true" : "false"}
-          aria-disabled={ready ? undefined : true}
-          aria-busy={phase === "working" ? true : undefined}
-          onPointerDown={onPointerDown}
-        >
-          {phase === "working" ? strings.checking : ready ? strings.check : strings.needLink}
-        </PrimaryAction>
+        <div className="ss-action">
+          <button
+            type="submit"
+            className="ss-primary primary"
+            data-jtbd-action=""
+            data-tool-action="public-video-check"
+            data-ready="true"
+            aria-busy={phase === "working" ? true : undefined}
+            onClick={() => onSubmit({ preventDefault() {} } as FormEvent)}
+          >
+            {phase === "working" ? strings.checking : strings.check}
+          </button>
+        </div>
       </form>
 
       {phase === "working" ? (

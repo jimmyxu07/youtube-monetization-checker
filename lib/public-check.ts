@@ -2,7 +2,7 @@
 // the visitor's browser. A channel page has no video embed, so it is not found.
 // Verdict, evidence, and unread gaps stay on separate rows.
 
-export type CheckStatus = "public" | "not_found" | "not_youtube" | "failed";
+export type CheckStatus = "public" | "not_found" | "not_youtube" | "failed" | "empty_like";
 
 export type PublicFacts = {
   title: string;
