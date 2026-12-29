@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { PrimaryAction, ToolFrame } from "@/components/Layout";
+import { PrimaryAction } from "@/components/Layout";
 import { checkPublicVideo, type CheckResult } from "@/lib/public-check";
 import type { UiStrings } from "@/lib/ui-strings";
 
@@ -84,12 +84,10 @@ export function PublicCheckTool({ strings }: { strings: UiStrings }) {
             : "";
 
   return (
-    <ToolFrame
-      id="public-video-check"
-      label={strings.pasteLabel}
-      className="check-frame"
-      state={phase}
-      error={phase === "error" ? "provider_error" : undefined}
+    <div
+      className="check-work"
+      data-state={phase}
+      data-error={phase === "error" ? "provider_error" : undefined}
     >
       <form className="check-form capability-actions" onSubmit={onSubmit}>
         <label className="check-label" htmlFor="public-video-url">
@@ -143,40 +141,59 @@ export function PublicCheckTool({ strings }: { strings: UiStrings }) {
       </form>
 
       {phase === "working" ? (
-        <div className="check-progress" role="progressbar" aria-valuetext={strings.checking} aria-label={strings.checking}>
+        <div className="brief-wait" role="progressbar" aria-valuetext={strings.checking} aria-label={strings.checking}>
+          <span className="brief-bar" />
           <span>{strings.checking}</span>
         </div>
       ) : null}
 
+      {phase === "error" ? <p className="brief-error">{verdict}</p> : null}
+
       {phase === "success" || phase === "error" ? (
-        <div className="brief" data-tool-output="" data-shipsite-sample={sample ? "" : undefined}>
-          <p className="brief-row">
-            <span>{strings.verdict}</span>
-            <strong>{verdict}</strong>
-          </p>
-          <p className="brief-row">
-            <span>{strings.evidence}</span>
+        <div className="brief-rows" data-tool-output="" data-shipsite-sample={sample ? "" : undefined}>
+          <div className="brief-row">
+            <p className="brief-row-label">{strings.verdict}</p>
+            <p className="brief-row-value">{verdict}</p>
+          </div>
+          <div className="brief-row">
+            <p className="brief-row-label">{strings.evidence}</p>
             {result?.facts ? (
-              <strong>
-                {strings.title}: {result.facts.title}. {strings.author}: {result.facts.author}.
-                {result.facts.authorUrl ? ` ${strings.authorPage}: ${result.facts.authorUrl}.` : ""}
-                {result.facts.thumbnail ? ` ${strings.thumbnail}: ${result.facts.thumbnail}.` : ""}
-              </strong>
+              <div className="brief-evidence">
+                {result.facts.thumbnail ? (
+                  <img className="brief-thumb" src={result.facts.thumbnail} alt="" width={120} height={90} />
+                ) : null}
+                <dl>
+                  <dt>{strings.title}</dt>
+                  <dd>{result.facts.title}</dd>
+                  <dt>{strings.author}</dt>
+                  <dd>{result.facts.author}</dd>
+                  {result.facts.authorUrl ? (
+                    <>
+                      <dt>{strings.authorPage}</dt>
+                      <dd>
+                        <a href={result.facts.authorUrl} rel="noopener noreferrer" target="_blank">
+                          {result.facts.authorUrl}
+                        </a>
+                      </dd>
+                    </>
+                  ) : null}
+                </dl>
+              </div>
             ) : (
-              <strong>{verdict}</strong>
+              <p className="brief-row-value">{verdict}</p>
             )}
-          </p>
-          <p className="brief-row brief-gap">
-            <span>{strings.unread}</span>
-            <strong>{strings.unreadBody}</strong>
-          </p>
+          </div>
+          <div className="brief-row brief-row-gap">
+            <p className="brief-row-label">{strings.unread}</p>
+            <p className="brief-row-value">{strings.unreadBody}</p>
+          </div>
           {sample ? <p className="check-sample">{strings.sample}</p> : null}
         </div>
       ) : null}
 
-      <button type="button" className="check-quiet" onClick={() => void run(SAMPLE_URL, true)}>
+      <button type="button" className="brief-again" onClick={() => void run(SAMPLE_URL, true)}>
         {strings.trySample}
       </button>
-    </ToolFrame>
+    </div>
   );
 }

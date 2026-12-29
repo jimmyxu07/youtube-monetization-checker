@@ -1,16 +1,24 @@
 import type { ReactNode } from "react";
 import { Faq, Section } from "@/components/Layout";
+import { SiteEvents } from "@/components/SiteEvents";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { SiteConfig } from "@/lib/site-config";
 
 export type PageItem = { title?: string; body?: string; label?: string; value?: string };
+export type PageTable = {
+  caption?: string;
+  columns?: string[];
+  headers?: string[];
+  rows?: { cells: string[] }[];
+  lastCheckedAt?: string;
+};
 export type PageSection = {
   id: string;
   title?: string;
   body?: string;
   items?: PageItem[];
   steps?: { title?: string; body?: string }[];
-  table?: { caption?: string; columns?: string[]; headers?: string[]; rows?: { cells: string[] }[] };
+  table?: PageTable;
 };
 export type PageFaq = { question?: string; q?: string; answer?: string; a?: string };
 
@@ -34,78 +42,61 @@ export function renderCopy(text: string): ReactNode {
   });
 }
 
-export function Sections({ sections, toolHref }: { sections: PageSection[]; toolHref?: string }) {
+export function DataTable({ table }: { table: PageTable }) {
+  const columns = table.columns ?? table.headers ?? [];
   return (
-    <>
-      {sections.map((section, index) => {
-        const last = index === sections.length - 1;
-        const columns = section.table?.columns ?? section.table?.headers ?? [];
-        return (
-          <Section key={section.id} id={section.id} title={section.title} level={2}>
-            {section.body ? <p>{renderCopy(section.body)}</p> : null}
-            {section.items?.length ? (
-              <ul className="page-items">
-                {section.items.map((item) => (
-                  <li key={item.title ?? item.label}>
-                    {item.title || item.label ? <strong>{renderCopy(item.title || item.label || "")}</strong> : null}
-                    {item.body || item.value ? <span>{renderCopy(item.body || item.value || "")}</span> : null}
-                  </li>
+    <figure className="ss-table-wrap">
+      <div className="ss-scroll">
+        <table>
+          {table.caption ? <caption>{table.caption}</caption> : null}
+          <thead>
+            <tr>
+              {columns.map((column) => (
+                <th key={column} scope="col">{column}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {(table.rows ?? []).map((row, rowIndex) => (
+              <tr key={rowIndex}>
+                {row.cells.map((cell, cellIndex) => (
+                  <td key={cellIndex}>{renderCopy(String(cell ?? ""))}</td>
                 ))}
-              </ul>
-            ) : null}
-            {section.steps?.length ? (
-              <ol className="page-steps">
-                {section.steps.map((step) => (
-                  <li key={step.title}>
-                    {step.title ? <strong>{renderCopy(step.title)}</strong> : null}{" "}
-                    {step.body ? renderCopy(step.body) : null}
-                  </li>
-                ))}
-              </ol>
-            ) : null}
-            {section.table ? (
-              <div className="ss-scroll">
-                <table>
-                  {section.table.caption ? <caption>{section.table.caption}</caption> : null}
-                  <thead>
-                    <tr>
-                      {columns.map((column) => (
-                        <th key={column} scope="col">{column}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {(section.table.rows ?? []).map((row, rowIndex) => (
-                      <tr key={rowIndex}>
-                        {row.cells.map((cell, cellIndex) => (
-                          <td key={cellIndex}>{renderCopy(String(cell ?? ""))}</td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            ) : null}
-            {last && toolHref ? (
-              <p className="page-back"><a href={toolHref}>Check a public video</a></p>
-            ) : null}
-          </Section>
-        );
-      })}
-    </>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {table.lastCheckedAt ? (
+        <figcaption>Checked <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>.</figcaption>
+      ) : null}
+    </figure>
   );
 }
 
-export function PageFaq({ items }: { items: PageFaq[] }) {
+export function ItemList({ items }: { items: PageItem[] }) {
+  if (!items.length) return null;
+  return (
+    <ul className="ss-points">
+      {items.map((item) => (
+        <li key={item.title ?? item.label ?? item.body}>
+          {item.title || item.label ? <strong>{renderCopy(item.title || item.label || "")}</strong> : null}
+          {item.body || item.value ? <span>{renderCopy(item.body || item.value || "")}</span> : null}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function PageFaq({ items, title = "Questions" }: { items: PageFaq[]; title?: string }) {
   const entries = items
     .map((item) => ({ question: item.question ?? item.q ?? "", answer: renderCopy(item.answer ?? item.a ?? "") }))
     .filter((item) => item.question && item.answer);
   if (!entries.length) return null;
   return (
-    <section className="page-section page-faq">
-      <h2>Questions</h2>
+    <Section id="questions" title={title}>
       <Faq items={entries} />
-    </section>
+    </Section>
   );
 }
 
@@ -113,6 +104,7 @@ export function PageShell({ config, children }: { config: SiteConfig; children: 
   return (
     <>
       <a className="ss-skip" href="#main">Skip to content</a>
+      <SiteEvents />
       <SiteHeader config={config} />
       <main id="main" className="page-main">{children}</main>
       <SiteFooter config={config} />
@@ -120,11 +112,31 @@ export function PageShell({ config, children }: { config: SiteConfig; children: 
   );
 }
 
-export function PageHead({ title, text }: { title: string; text?: string }) {
+/** A section mapped from content, in the array's order. */
+export function CopySection({
+  section,
+  band,
+  aside,
+}: {
+  section: PageSection;
+  band?: boolean;
+  aside?: ReactNode;
+}) {
   return (
-    <header className="page-head">
-      <h1>{title}</h1>
-      {text ? <p>{renderCopy(text)}</p> : null}
-    </header>
+    <Section id={section.id} title={section.title} band={band} aside={aside}>
+      {section.body ? <p>{renderCopy(section.body)}</p> : null}
+      {section.items?.length ? <ItemList items={section.items} /> : null}
+      {section.steps?.length ? (
+        <ol className="ss-steps">
+          {section.steps.map((step) => (
+            <li key={step.title}>
+              {step.title ? <strong>{renderCopy(step.title)}</strong> : null}
+              {step.body ? <span>{renderCopy(step.body)}</span> : null}
+            </li>
+          ))}
+        </ol>
+      ) : null}
+      {section.table ? <DataTable table={section.table} /> : null}
+    </Section>
   );
 }

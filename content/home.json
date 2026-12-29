@@ -19,7 +19,7 @@
     {
       "id": "tool",
       "title": "Check a public video",
-      "body": "One public video link in, three rows out: verdict, evidence, and unread gaps.",
+      "body": "Paste one public video URL. The page asks YouTube's public oEmbed endpoint and fills three rows from that answer, or not found when the link is a channel page.",
       "items": [
         {
           "title": "A public video",
@@ -37,8 +37,8 @@
     },
     {
       "id": "what-it-checks",
-      "title": "What a sponsor can check here",
-      "body": "Use this before you pay a channel that says it already runs ads. The rows name public facts only. [YouTube Help](https://support.google.com/youtube/answer/72857) says money in the YouTube Partner Program includes advertising revenue from Watch Page ads and Shorts Feed ads, which is an ad revenue share, not a figure this page calculates.",
+      "title": "What a sponsor can quote",
+      "body": "Use the rows before you pay a channel that says it already runs ads. They name public facts only. [YouTube Help](https://support.google.com/youtube/answer/72857) describes Watch Page ads and Shorts Feed ads as advertising revenue. This page does not calculate that share.",
       "items": [
         {
           "title": "Public video identity",
@@ -46,7 +46,7 @@
         },
         {
           "title": "Public ad placement",
-          "body": "YouTube describes Watch Page ads and Shorts Feed ads as advertising revenue. This check does not read whether a video carries a public ad placement."
+          "body": "The oEmbed answer does not say whether a video carries a Watch Page ad or a Shorts Feed ad."
         },
         {
           "title": "What the verdict covers",
@@ -54,7 +54,7 @@
         },
         {
           "title": "Where to read the rules",
-          "body": "Partner Program rules, including the 1 February 2027 terms update, are on [YouTube Help](https://support.google.com/youtube/answer/72857), not on this page."
+          "body": "Partner Program rules, including the 1 February 2027 terms update, stay on [YouTube Help](https://support.google.com/youtube/answer/72857)."
         }
       ]
     },
@@ -65,11 +65,11 @@
       "items": [
         {
           "title": "Watch time estimate",
-          "body": "A watch time estimate is not a public field on a video embed. Only the channel owner sees watch hours in YouTube Studio."
+          "body": "Watch hours are not a field on a video embed. Only the channel owner sees them in YouTube Studio."
         },
         {
           "title": "Shorts views",
-          "body": "Shorts views that count toward a separate Partner Program route are also in YouTube Studio, not on a public video embed."
+          "body": "Shorts views that count toward a Partner Program route are also in YouTube Studio, not on the embed."
         },
         {
           "title": "Mixed signals",
@@ -97,8 +97,8 @@
     },
     {
       "id": "again",
-      "title": "Again",
-      "body": "Paste the link and read the three rows."
+      "title": "Check another video",
+      "body": "Paste the next public video link and read the three rows again."
     },
     {
       "id": "why-three-rows",

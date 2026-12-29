@@ -1,31 +1,38 @@
-import { Section } from "@/components/Layout";
-import { uiStringsFor } from "@/lib/ui-strings";
-import { PageFaq, PageShell, Sections, renderCopy, type PageFaq as FaqItem, type PageSection } from "./page-bits";
 import type { NativeRouteProps } from "./registry";
+import { CopySection, PageFaq, PageShell, renderCopy, type PageFaq as FaqItem, type PageSection } from "./page-bits";
 
 export function PricingPage({ content, config }: NativeRouteProps) {
-  const strings = uiStringsFor(config.language ?? "en");
   const sections = (content.sections ?? []) as PageSection[];
-  const plans = sections.find((section) => section.id === "plans");
-  const rest = sections.filter((section) => section.id !== "plans");
   return (
     <PageShell config={config}>
-      <Section id="plans" title={content.h1} level={1}>
-        {content.heroText ? <p>{renderCopy(content.heroText)}</p> : null}
-        {plans?.body ? <p>{renderCopy(plans.body)}</p> : null}
-        <ul className="plan-list">
-          {(plans?.items ?? []).map((item) => (
-            <li key={item.title}>
-              <strong>{item.title}</strong>
-              <span>{renderCopy(item.body ?? "")}</span>
-            </li>
-          ))}
-        </ul>
-        <p>{strings.salesClosed}</p>
-        <p><a href="/">{strings.backToCheck}</a></p>
-      </Section>
-      <Sections sections={rest} toolHref="/" />
-      <PageFaq items={(content.faq ?? []) as FaqItem[]} />
+      <header className="page-head">
+        <h1>{content.h1}</h1>
+        {content.heroText ? <p className="ss-lede">{renderCopy(content.heroText)}</p> : null}
+      </header>
+      {sections.map((section, index) =>
+        section.id === "plans" ? (
+          <section key={section.id} id={section.id} className="ss-section">
+            {section.title ? <h2>{section.title}</h2> : null}
+            {section.body ? <p>{renderCopy(section.body)}</p> : null}
+            {section.items?.length ? (
+              <ul className="plan-board">
+                {section.items.map((item) => (
+                  <li key={item.title} className={item.title === "Watch" ? "plan-card is-lead" : "plan-card"}>
+                    <h3>{item.title}</h3>
+                    {item.body ? <p>{renderCopy(item.body)}</p> : null}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            <p className="ss-back">
+              <a href="/">Run a free check</a>
+            </p>
+          </section>
+        ) : (
+          <CopySection key={section.id} section={section} band={index % 2 === 1} />
+        ),
+      )}
+      <PageFaq items={(content.faq ?? []) as FaqItem[]} title="Plan questions" />
     </PageShell>
   );
 }

@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import { usePathname } from "next/navigation";
+import { AccountArea } from "@/components/AccountArea";
 import type { SiteConfig } from "@/lib/site-config";
+import { uiStringsFor } from "@/lib/ui-strings";
 
 function current(pathname: string, href: string): boolean {
   const path = pathname.endsWith("/") ? pathname : `${pathname}/`;
@@ -12,6 +14,8 @@ function current(pathname: string, href: string): boolean {
 export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const pathname = usePathname() || currentPath || "/";
   const [open, setOpen] = useState(false);
+  const strings = uiStringsFor(config.language ?? "en");
+  const salesOpen = config.publicSalesAllowed === true && config.runtimeRequirements?.requiresBilling === true;
   return (
     <header className="site-header">
       <a className="site-brand" href="/">
@@ -25,15 +29,21 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
         aria-controls="site-nav"
         onClick={() => setOpen((value) => !value)}
       >
-        {open ? "Close" : "Menu"}
+        {open ? strings.closeMenu : strings.menu}
       </button>
-      <nav id="site-nav" className="site-nav" data-open={open ? "true" : "false"} aria-label={config.brandName}>
+      <nav id="site-nav" className="site-nav" data-open={open ? "true" : "false"} aria-label="Pages">
         {config.nav.map((item) => (
           <a key={item.href} href={item.href} aria-current={current(pathname, item.href) ? "page" : undefined} onClick={() => setOpen(false)}>
             {item.label}
           </a>
         ))}
+        <AccountArea layout="menu" pricingHref={salesOpen ? "/pricing/" : null} />
       </nav>
+      {open ? (
+        <div className="site-nav-drawer">
+          <AccountArea layout="list" pricingHref={salesOpen ? "/pricing/" : null} />
+        </div>
+      ) : null}
     </header>
   );
 }
