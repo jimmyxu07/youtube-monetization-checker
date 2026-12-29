@@ -87,7 +87,7 @@
         },
         {
           "title": "Read the three rows",
-          "body": "Quote the evidence row. Leave the unread-gap row out of the brief."
+          "body": "Quote the public title, author, and author page. Leave the unread-gap row out of the brief."
         },
         {
           "title": "Save it only if you will recheck",
@@ -119,7 +119,7 @@
         },
         {
           "title": "How to use it in a brief",
-          "body": "Quote the evidence row and say the unread row was not available. Do not turn either row into an earnings number."
+          "body": "Quote the public-fields row and say the unread row was not available. Do not turn either row into an earnings number."
         }
       ]
     }

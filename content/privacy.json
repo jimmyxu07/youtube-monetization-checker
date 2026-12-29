@@ -26,7 +26,7 @@
         },
         {
           "title": "Three result rows",
-          "body": "Each check returns a verdict row, an evidence row, and an unread-gap row. The gap names what a public page cannot show."
+          "body": "Each check returns a verdict row, a public-fields row, and an unread-gap row. The gap names what a public page cannot show."
         }
       ]
     },
@@ -67,6 +67,11 @@
           "body": "Video pages you open on YouTube follow the [Google Privacy Policy](https://policies.google.com/privacy?hl=en). This site does not control that collection."
         }
       ]
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "faq": [

@@ -21,6 +21,12 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-000e78a7-847-youtube-monetiz.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_000e78a7-847"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "youtube-monetization-checker-preview"
+database_id = "55aad644-f8f8-4e23-a22b-0cf0240aad70"
 
 [env.preview]
 name = "youtube-monetization-checker-preview"
@@ -41,6 +47,12 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-000e78a7-847-youtube-monetiz.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_000e78a7-847"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "youtube-monetization-checker-preview"
+database_id = "55aad644-f8f8-4e23-a22b-0cf0240aad70"
 
 [env.production]
 name = "youtube-monetization-checker"
@@ -61,3 +73,9 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-000e78a7-847-youtube-monetiz.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_000e78a7-847"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "youtube-monetization-checker-production"
+database_id = "37b07b66-afd8-49a6-8cd8-7d1731add546"
