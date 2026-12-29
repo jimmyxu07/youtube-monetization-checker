@@ -36,90 +36,13 @@
       ]
     },
     {
-      "id": "what-it-checks",
-      "title": "What a sponsor can quote",
-      "body": "Use the rows before you pay a channel that says it already runs ads. They name public facts only. [YouTube Help](https://support.google.com/youtube/answer/72857) describes Watch Page ads and Shorts Feed ads as advertising revenue. This page does not calculate that share.",
-      "items": [
-        {
-          "title": "Public video identity",
-          "body": "A public video link returns the title, the author, the author page, and the thumbnail you can quote in a brief."
-        },
-        {
-          "title": "Public ad placement",
-          "body": "The oEmbed answer does not say whether a video carries a Watch Page ad or a Shorts Feed ad."
-        },
-        {
-          "title": "What the verdict covers",
-          "body": "The verdict covers the title, author, author page, and thumbnail, or not found. It does not say ads are running."
-        },
-        {
-          "title": "Where to read the rules",
-          "body": "Partner Program rules, including the 1 February 2027 terms update, stay on [YouTube Help](https://support.google.com/youtube/answer/72857)."
-        }
-      ]
-    },
-    {
       "id": "limits",
       "title": "What this check cannot read",
-      "body": "Some numbers creators quote live only in their own account. This page marks those as unread instead of filling them in.",
+      "body": "Watch hours and Shorts views live in YouTube Studio, not on a video embed, so those rows stay unread. When public facts disagree, the unread-gap row says mixed signals and the page does not pick a side. Rechecking a saved channel, and a side-by-side with another checker, sit on [Pricing](/pricing/) and [VideoTrends](/compare/videotrends/).",
       "items": [
-        {
-          "title": "Watch time estimate",
-          "body": "Watch hours are not a field on a video embed. Only the channel owner sees them in YouTube Studio."
-        },
-        {
-          "title": "Shorts views",
-          "body": "Shorts views that count toward a Partner Program route are also in YouTube Studio, not on the embed."
-        },
-        {
-          "title": "Mixed signals",
-          "body": "When public facts disagree, the unread-gap row says mixed signals. The page does not pick a side."
-        },
         {
           "title": "Not YouTube",
           "body": "Youtube Monetization Checker is an independent site run by its owner. It is not affiliated with YouTube."
-        }
-      ],
-      "steps": [
-        {
-          "title": "Paste the video link",
-          "body": "Use a public watch link, not a channel home page."
-        },
-        {
-          "title": "Read the three rows",
-          "body": "Quote the public title, author, and author page. Leave the unread-gap row out of the brief."
-        },
-        {
-          "title": "Save it only if you will recheck",
-          "body": "Change emails for saved channels are on [Pricing](/pricing/). A side-by-side with another checker is on [VideoTrends](/compare/videotrends/)."
-        }
-      ]
-    },
-    {
-      "id": "again",
-      "title": "Check another video",
-      "body": "Paste the next public video link and read the three rows again."
-    },
-    {
-      "id": "why-three-rows",
-      "title": "Why the rows stay apart",
-      "body": "A sponsor brief fails when a missing number is written as if it were read. The three rows stop that.",
-      "items": [
-        {
-          "title": "Evidence is what came back",
-          "body": "For a public video, that is the title, author, author page, and thumbnail from the public embed."
-        },
-        {
-          "title": "A gap stays a gap",
-          "body": "Subscriber count, watch hours, and whether ads are serving stay in the unread-gap row."
-        },
-        {
-          "title": "A channel page is not a video",
-          "body": "There is no embed on a channel home page, so not found is the whole result, not a failed monetization read."
-        },
-        {
-          "title": "How to use it in a brief",
-          "body": "Quote the public-fields row and say the unread row was not available. Do not turn either row into an earnings number."
         }
       ]
     }

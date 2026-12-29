@@ -1,8 +1,8 @@
 {
   "title": "Youtube Monetization Checker pricing",
-  "description": "Youtube Monetization Checker pricing: a free public check, or Watch at $4.99 a month to save channels and get change emails. Yearly is $39.",
+  "description": "Youtube Monetization Checker pricing: a free public check, or Watch to save channels and get change emails, billed monthly or yearly.",
   "h1": "Pricing for channel tracking",
-  "heroText": "Plans are for people who recheck the same channels before the next sponsorship. The free check on the home page stays free. Paid plans add saved channels and an email when a public signal changes.",
+  "heroText": "Plans are for people who recheck the same channels before the next sponsorship. The free check on the home page stays free.",
   "ctas": [
     {
       "label": "Start Watch monthly",
@@ -31,7 +31,7 @@
         },
         {
           "title": "Watch yearly",
-          "body": "Same Watch plan, billed once a year. $3.25 a month, save 35%, billed $39 yearly. An email when a saved channel's public signals change."
+          "body": "Same Watch plan, billed once a year. $3.25 a month, save 35%, billed $39 yearly."
         }
       ]
     },
@@ -100,7 +100,7 @@
     },
     {
       "question": "How does Watch differ from MonetizationKit?",
-      "answer": "As of 29 Dec 2026, [MonetizationKit](https://monetizationkit.com/tracker/) listed Pro at $4.99 a month or $39 a year, with a 14-day refund and up to 10 tracked channels. Watch is this site's own plan: 25 saved channels and change emails, not their milestone predictions."
+      "answer": "As of 29 Dec 2026, [MonetizationKit](https://monetizationkit.com/tracker/) listed Pro at the same monthly and yearly prices as Watch, with a 14-day refund and up to 10 tracked channels. Watch is this site's own plan: 25 saved channels and change emails, not their milestone predictions."
     },
     {
       "question": "Do I need an account for the free check?",
@@ -207,7 +207,7 @@
             "name": "How does Watch differ from MonetizationKit?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "As of 29 Dec 2026, MonetizationKit listed Pro at $4.99 a month or $39 a year, with a 14-day refund and up to 10 tracked channels. Watch is this site's own plan: 25 saved channels and change emails."
+              "text": "As of 29 Dec 2026, MonetizationKit listed Pro at the same monthly and yearly prices as Watch, with a 14-day refund and up to 10 tracked channels. Watch is this site's own plan: 25 saved channels and change emails."
             }
           },
           {
