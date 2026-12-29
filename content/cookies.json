@@ -1,0 +1,112 @@
+{
+  "title": "Youtube Monetization Checker cookie notice",
+  "description": "Which cookies Youtube Monetization Checker sets for a signed-in Watch session, and which ones wait until you choose them.",
+  "h1": "Cookies",
+  "heroText": "Youtube Monetization Checker sets a small number of cookies. A public check does not need an account cookie.",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "essential",
+      "title": "Cookies the site needs",
+      "body": "These cookies keep the site working. They are not used to build an ad profile.",
+      "items": [
+        {
+          "title": "Session",
+          "body": "A signed-in Watch session uses one cookie so the 25 saved channels stay tied to your account."
+        },
+        {
+          "title": "Billing view",
+          "body": "The pricing page can remember whether you last looked at $4.99 a month or $39 a year."
+        },
+        {
+          "title": "Choice record",
+          "body": "If you accept or refuse optional cookies, that choice is stored so the banner does not ask again on every page."
+        }
+      ]
+    },
+    {
+      "id": "optional",
+      "title": "Cookies you can refuse",
+      "body": "Optional cookies are off until you accept them. Refusing them does not block the public video check.",
+      "items": [
+        {
+          "title": "No ad sale",
+          "body": "This site does not sell cookie data and does not run a third-party ad network on the checker."
+        },
+        {
+          "title": "YouTube when you leave",
+          "body": "Opening a video on YouTube is their site. Their cookie practices are in the [Google cookie notice](https://policies.google.com/technologies/cookies)."
+        },
+        {
+          "title": "Change your mind",
+          "body": "Clear the site's cookies in your browser, then reload. The choice banner returns."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need cookies to run a check?",
+      "answer": "No. Pasting a public video URL and reading the three result rows does not require a session cookie. A cookie is used only after you sign in to Watch."
+    },
+    {
+      "question": "How do I turn optional cookies off?",
+      "answer": "Refuse them in the banner, or clear this site's cookies in your browser and reload. The public check still runs."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookies",
+    "url": "https://site.example/cookies/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Youtube Monetization Checker",
+      "url": "https://site.example/"
+    },
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Cookies",
+        "url": "https://site.example/cookies/",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Youtube Monetization Checker",
+          "url": "https://site.example/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Youtube Monetization Checker",
+          "url": "https://site.example/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need cookies to run a check?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Pasting a public video URL and reading the three result rows does not require a session cookie. A cookie is used only after you sign in to Watch."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I turn optional cookies off?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Refuse them in the banner, or clear this site's cookies in your browser and reload. The public check still runs."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

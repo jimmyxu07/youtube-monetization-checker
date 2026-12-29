@@ -1,0 +1,123 @@
+{
+  "title": "Youtube Monetization Checker terms of service",
+  "description": "Terms for the free public video check and Watch: what the tool returns, what it does not decide, and how paid use can be stopped.",
+  "h1": "Terms",
+  "heroText": "These terms cover the free public check and the Watch plan on Youtube Monetization Checker, an independent site run by its owner.",
+  "ctas": [
+    {
+      "label": "Read the refund terms",
+      "href": "/refund/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-you-get",
+      "title": "What the tool returns",
+      "body": "You paste a public video URL. The page returns that video's public title, author, author URL, and thumbnail, or a not-found state for a channel URL.",
+      "items": [
+        {
+          "title": "Three rows, not a ruling",
+          "body": "The verdict, evidence, and unread-gap rows are a reading of public page data. They are not a YouTube decision."
+        },
+        {
+          "title": "YouTube still decides",
+          "body": "Partner status, fan funding, and ad access are decided by YouTube under its own rules, not by this page."
+        },
+        {
+          "title": "Independent site",
+          "body": "Youtube Monetization Checker is not affiliated with, endorsed by, or sponsored by YouTube or Google. YouTube is a trademark of Google LLC."
+        }
+      ]
+    },
+    {
+      "id": "your-use",
+      "title": "How you may use it",
+      "body": "Use the check on public videos you have a reason to look up. Do not scrape the page, resell the rows, or paste links to attack another person.",
+      "items": [
+        {
+          "title": "Watch limits",
+          "body": "Watch allows 600 checks a month, 25 saved channels, 25 saves a month, and 4 alert emails per channel a month."
+        },
+        {
+          "title": "Price",
+          "body": "Watch is $4.99 a month, or $39 a year. Details sit on the [pricing page](/pricing/)."
+        },
+        {
+          "title": "Stopping a breach",
+          "body": "If a use breaks these terms, the owner may stop that account, remove saved channels, and refuse a new sign-in. A charge already taken is handled under the [refund page](/refund/)."
+        }
+      ]
+    },
+    {
+      "id": "reports",
+      "title": "Reporting misuse",
+      "body": "Write through the [contact form](/contact/) and include the URL, the time, and what went wrong. The owner reads the note and replies with what was done.",
+      "items": [
+        {
+          "title": "Not a YouTube report",
+          "body": "A Community Guidelines report belongs on YouTube. This form only covers misuse of this site."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does a passing row mean my channel is monetized?",
+      "answer": "No. The rows read a public video page. YouTube decides partner access, fan funding, and ads. The unread-gap row is there because public data cannot settle that."
+    },
+    {
+      "question": "What happens if I break these terms?",
+      "answer": "The owner may stop the account, delete saved channels, and refuse a new sign-in. A charge already taken follows the refund page, not an automatic keep."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms",
+    "url": "https://site.example/terms/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Youtube Monetization Checker",
+      "url": "https://site.example/"
+    },
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Youtube Monetization Checker terms of service",
+        "url": "https://site.example/terms/",
+        "author": {
+          "@type": "Organization",
+          "name": "Youtube Monetization Checker",
+          "url": "https://site.example/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Youtube Monetization Checker",
+          "url": "https://site.example/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does a passing row mean my channel is monetized?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The rows read a public video page. YouTube decides partner access, fan funding, and ads. The unread-gap row is there because public data cannot settle that."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if I break these terms?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The owner may stop the account, delete saved channels, and refuse a new sign-in. A charge already taken follows the refund page, not an automatic keep."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

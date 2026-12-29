@@ -1,0 +1,231 @@
+{
+  "title": "Youtube Monetization Checker pricing",
+  "description": "Youtube Monetization Checker pricing: a free public check, or Watch at $4.99 a month to save channels and get change emails. Yearly is $39.",
+  "h1": "Pricing for channel tracking",
+  "heroText": "Plans are for people who recheck the same channels before the next sponsorship. The free check on the home page stays free. Paid plans add saved channels and an email when a public signal changes.",
+  "ctas": [
+    {
+      "label": "Start Watch monthly",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "watch",
+      "provider": "stripe"
+    },
+    {
+      "label": "Start Watch yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "watch-annual",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Each card names who it is for. Limits that differ sit in the table under the cards.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "For a one-off public check before a sponsorship. $0. The check runs in your browser with no sign-up."
+        },
+        {
+          "title": "Watch",
+          "body": "Recommended. For a sponsorship list you recheck each month. $4.99 a month. An email when a saved channel's public signals change."
+        },
+        {
+          "title": "Watch yearly",
+          "body": "Same Watch plan, billed once a year. $3.25 a month, save 35%, billed $39 yearly. An email when a saved channel's public signals change."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What changes between plans",
+      "body": "These rows are the only differences. Card prices stay on the plans above.",
+      "table": {
+        "caption": "Free and Watch limits",
+        "columns": [
+          "Limit",
+          "Free",
+          "Watch"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Checks per month",
+              "600",
+              "600"
+            ]
+          },
+          {
+            "cells": [
+              "Saved channels",
+              "1, on this device",
+              "25"
+            ]
+          },
+          {
+            "cells": [
+              "Alert emails per channel per month",
+              "0",
+              "4"
+            ]
+          },
+          {
+            "cells": [
+              "Saves per month",
+              "1",
+              "25"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-29"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Checkout",
+      "body": "Card, Apple Pay, Google Pay, and Link are the verified payment methods at checkout. Questions about cancelling, refunds, and tax are answered under the plans."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I cancel Watch?",
+      "answer": "Cancel in the account that holds the plan. Watch keeps saved channels and change emails through the end of the period you already paid. After that, the account returns to the free check."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Refund eligibility, how to ask, and timing are on the [refund policy](/refund/). This page does not restate those rules. A billing question can also go through the [contact form](/contact/)."
+    },
+    {
+      "question": "Does the price include tax?",
+      "answer": "The price on the card is the plan price. The hosted checkout states any tax before you pay."
+    },
+    {
+      "question": "How does Watch differ from MonetizationKit?",
+      "answer": "As of 29 Dec 2026, [MonetizationKit](https://monetizationkit.com/tracker/) listed Pro at $4.99 a month or $39 a year, with a 14-day refund and up to 10 tracked channels. Watch is this site's own plan: 25 saved channels and change emails, not their milestone predictions."
+    },
+    {
+      "question": "Do I need an account for the free check?",
+      "answer": "No. The free check on the [home page](/) runs before any sign-in. An account is only for saving channels and receiving change emails on Watch."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/pricing/#webpage",
+        "url": "https://site.example/pricing/",
+        "name": "Youtube Monetization Checker pricing",
+        "isPartOf": {
+          "@id": "https://site.example/#website"
+        },
+        "publisher": {
+          "@id": "https://site.example/#org"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Checker",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/pricing/#app",
+        "name": "Youtube Monetization Checker",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "url": "https://site.example/",
+        "publisher": {
+          "@id": "https://site.example/#org"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "name": "Watch",
+            "price": "4.99",
+            "priceCurrency": "USD",
+            "billingDuration": "P1M",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "name": "Watch",
+            "price": "39",
+            "priceCurrency": "USD",
+            "billingDuration": "P1Y",
+            "availability": "https://schema.org/InStock"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I cancel Watch?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel in the account that holds the plan. Watch keeps saved channels and change emails through the end of the period you already paid. After that, the account returns to the free check."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Refund eligibility, how to ask, and timing are on the refund policy. This page does not restate those rules."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the price include tax?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The price on the card is the plan price. The hosted checkout states any tax before you pay."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Watch differ from MonetizationKit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "As of 29 Dec 2026, MonetizationKit listed Pro at $4.99 a month or $39 a year, with a 14-day refund and up to 10 tracked channels. Watch is this site's own plan: 25 saved channels and change emails."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account for the free check?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The free check on the home page runs before any sign-in. An account is only for saving channels and receiving change emails on Watch."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

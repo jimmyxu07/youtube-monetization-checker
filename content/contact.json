@@ -1,0 +1,77 @@
+{
+  "title": "Contact Youtube Monetization Checker",
+  "description": "Write Youtube Monetization Checker about a wrong result, a missing feature, a Watch plan, or a privacy request. Use the form on this page.",
+  "h1": "Contact",
+  "heroText": "Write through the form on this page. Include the link you checked and what you expected, so the owner can act on it. Youtube Monetization Checker is an independent site run by its owner.",
+  "ctas": [
+    {
+      "label": "Send a message",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to include",
+      "body": "One message, one subject. Say which of these it is, then add the detail that subject needs.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Paste the video link, the three rows you saw, and the result you expected."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Name the public fact you wanted on the result, and the video link you used."
+        },
+        {
+          "title": "A paid plan or billing",
+          "body": "Name the plan, the date you paid, and what the charge or the saved-channel list did."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Say whether you want the account email removed or a saved channel list deleted. Do not paste a YouTube password."
+        }
+      ]
+    },
+    {
+      "id": "cannot-help",
+      "title": "What this page cannot do",
+      "body": "The form reaches the owner of this site. It does not reach YouTube, and it does not open anyone's creator account.",
+      "items": [
+        {
+          "title": "No Studio access",
+          "body": "A message cannot pull watch hours, Shorts views, or subscriber counts from YouTube Studio."
+        },
+        {
+          "title": "No revenue figure",
+          "body": "This site does not estimate ad revenue. A message will not produce one."
+        },
+        {
+          "title": "No password reset",
+          "body": "Sign-in and checkout problems for this site can be described in the form. A YouTube account reset cannot."
+        },
+        {
+          "title": "Policies",
+          "body": "How a pasted link is handled is on [Privacy](/privacy/). Plan charges and violations are on [Terms](/terms/)."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "@id": "https://site.example/contact/#webpage",
+    "url": "https://site.example/contact/",
+    "name": "Contact Youtube Monetization Checker",
+    "description": "Write Youtube Monetization Checker about a wrong result, a missing feature, a Watch plan, or a privacy request.",
+    "isPartOf": {
+      "@id": "https://site.example/#website"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Youtube Monetization Checker",
+      "url": "https://site.example/"
+    }
+  }
+}

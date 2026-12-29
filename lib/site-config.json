@@ -1,0 +1,807 @@
+{
+  "title": "YouTube Monetization Checker",
+  "description": "Paste a public YouTube link and see the title, author, evidence, and what this check cannot read. No revenue estimate and no Studio access.",
+  "brandName": "Youtube Monetization Checker",
+  "domain": "youtube-monetization-checker.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Youtube Monetization Checker: free public check",
+    "description": "Free youtube monetization checker. Paste a public video link and see the title, author, evidence, and what this page could not read. No sign-up.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Checker",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "e197dc6dd589cd020357b94b6b344c572c99d1b1b0faff5a6911fc511adec8e3",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:af9f7421c1a477a02f2b74908e29665bd34527906c5b10a0db688d1e91ac1bcf",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Youtube Monetization Checker pricing",
+    "description": "Youtube Monetization Checker pricing: a free public check, or Watch at $4.99 a month to save channels and get change emails. Yearly is $39.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "8b2cc14300bd450ea304ff406ac37eedb5229d88a587e6a90d9ad357407a1444",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:24a7a7360877e024d9d65ef74e9b178017fb88b2621ad12a0f1debc4204bc50b",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Youtube Monetization Checker",
+    "description": "Write Youtube Monetization Checker about a wrong result, a missing feature, a Watch plan, or a privacy request. Use the form on this page.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "b1102f0aef1ad0dbe6332fbb813e848bf36cba730fa47493e35c1b228069b84e",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:d2a2c2dd5159a1a4a147bca25759bb4e3e228c7229998c687e186911ecbed8b1",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Youtube Monetization Checker privacy policy",
+    "description": "What Youtube Monetization Checker stores when you paste a public video URL, what Watch keeps after sign-in, and how to ask for deletion.",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:9f6dde9b1af4f23f8b2259c72bec2999ac968dd0c7971c9afeee5013f1cb3ce3",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Youtube Monetization Checker terms of service",
+    "description": "Terms for the free public video check and Watch: what the tool returns, what it does not decide, and how paid use can be stopped.",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:d030cfcca9407c56c4226a1960d88a109dd3e2214f10c2bea9a2ac3ab3017787",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/compare/videotrends/",
+    "contentKey": "compare-videotrends",
+    "title": "Youtube Monetization Checker vs VideoTrends",
+    "description": "Where VideoTrends is the stronger youtube monetization checker, and what this public video check will not copy.",
+    "index": false,
+    "canonical": "/compare/videotrends/",
+    "navLabel": "VideoTrends",
+    "role": "compare",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/compare/videotrends/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "2dcbc32a6f9b8bab53325bbc6731de9f78b484cf11828f194a08ff4982bceb5e",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:a024310ee547ee552d8b5ff92f5bfc293bb95d3c3f465735a53d12a3b14fe8c2",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Youtube Monetization Checker cookie notice",
+    "description": "Which cookies Youtube Monetization Checker sets for a signed-in Watch session, and which ones wait until you choose them.",
+    "index": true,
+    "canonical": "/cookies/",
+    "navLabel": "Youtube Monetization Checker cookie notice",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:3b5833a32e34ab3393b5a68ec3bdbb55f94fb3f6f8081f7a91b28afd87fdf594",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Youtube Monetization Checker refund policy",
+    "description": "How to cancel Watch, and which charges Youtube Monetization Checker refunds.",
+    "index": true,
+    "canonical": "/refund/",
+    "navLabel": "Youtube Monetization Checker refund policy",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:7c6e518f576c960f73ed8bb70e54109c1b29e6888fe48a2bc8323c5ae70072d1",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  }
+],
+  "nav": [
+  {
+    "label": "Checker",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#e8eef0",
+  "surface": "#f7fbfb",
+  "text": "#142026",
+  "accent": "#0c4a52",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "One work surface under a slim header. The check fills the fi",
+  "navigationModel": "Mark and wordmark left, Checker, Pricing, Contact grouped, a",
+  "heroComposition": "One compact title line, then the tool as the only object on",
+  "radiusFamily": "10px on the tool sheet and buttons, 6px on the thumbnail.",
+  "buttonGeometry": "Filled rectangle, 48px tall, 10px radius. Primary is the dee",
+  "surfaceTreatment": "The sheet is one tone above the ground. No shadow at rest.",
+  "backgroundTexture": "none",
+  "dataDisplay": "Three stacked rows. The gap row carries a light hatch so an",
+  "iconLanguage": "No icon tiles. The hatch is the only mark.",
+  "sectionSequence": [
+    "tool",
+    "what-it-checks",
+    "limits",
+    "again",
+    "why-three-rows"
+  ],
+  "density": "comfortable",
+  "motion": "responsive",
+  "motionMotifs": [
+    "The progress bar fills across the sheet while the public req",
+    "The three rows enter in order, short, and appear at once whe"
+  ],
+  "typeScale": 1.25,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 68,
+  "maxWidth": 1120,
+  "colors": {
+    "background": "#e8eef0",
+    "surface": "#f7fbfb",
+    "text": "#142026",
+    "accent": "#0c4a52",
+    "secondary": "#5c4632",
+    "gradient": {
+      "angle": 150,
+      "from": "#cedadd",
+      "to": "#a6bdc1"
+    },
+    "font": "\"Atkinson Hyperlegible\", \"Segoe UI\", sans-serif",
+    "headingFont": "\"Petrona\", Georgia, serif"
+  },
+  "variantDefaults": {
+    "hero": "One compact line that reads as the page title, centred, noth",
+    "tool": "One bounded sheet: field, button, then rows only after a che",
+    "faq": "Questions as rows on the ground, no boxes."
+  },
+  "aestheticDirection": "unfilled brief row",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.15,
+      "section": 1.2
+    },
+    "displayFloorBoost": 1.05,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.8,
+      "distance": 1,
+      "ease": "cubic-bezier(0.2,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "The gap stays a gap.",
+    "lede": "Paste a public video link and read three rows: what came back, and what this check did not read."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "stack",
+        "variant": "tool stage, title then the check",
+        "children": [
+          {
+            "type": "hero",
+            "variant": "one compact title line, no lede above the tool",
+            "source": "tool",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "brief sheet: one field, one button, three rows only after a",
+            "source": "tool",
+            "capability": "public-video-check"
+          }
+        ]
+      },
+      {
+        "type": "prose",
+        "source": "what-it-checks",
+        "emphasis": "normal"
+      },
+      {
+        "type": "steps",
+        "source": "limits"
+      },
+      {
+        "type": "prose",
+        "source": "again",
+        "emphasis": "quiet"
+      },
+      {
+        "type": "cards",
+        "source": "why-three-rows"
+      },
+      {
+        "type": "faq",
+        "source": "why-three-rows"
+      },
+      {
+        "type": "actions",
+        "variant": "one closing line, the tool's own verb, link back to the tool",
+        "source": "again"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one line naming the page, billing toggle under it",
+          "source": "plans"
+        },
+        {
+          "type": "cards",
+          "variant": "plan cards side by side",
+          "source": "plans"
+        },
+        {
+          "type": "table",
+          "source": "comparison",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "source": "what-to-write"
+        },
+        {
+          "type": "prose",
+          "source": "cannot-help",
+          "emphasis": "quiet"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/compare/videotrends/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "source": "same-job"
+        },
+        {
+          "type": "table",
+          "source": "where-they-are-stronger",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "prose",
+          "source": "same-job"
+        },
+        {
+          "type": "prose",
+          "source": "what-we-do-not-copy"
+        },
+        {
+          "type": "actions",
+          "source": "same-job"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "variant": "tool stage, title then the check",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "one compact title line, no lede above the tool",
+              "source": "tool",
+              "emphasis": "lead"
+            },
+            {
+              "type": "tool",
+              "variant": "brief sheet: one field, one button, three rows only after a",
+              "source": "tool",
+              "capability": "public-video-check"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "what-it-checks",
+          "emphasis": "normal"
+        },
+        {
+          "type": "steps",
+          "source": "limits"
+        },
+        {
+          "type": "prose",
+          "source": "again",
+          "emphasis": "quiet"
+        },
+        {
+          "type": "cards",
+          "source": "why-three-rows"
+        },
+        {
+          "type": "faq",
+          "source": "why-three-rows"
+        },
+        {
+          "type": "actions",
+          "variant": "one closing line, the tool's own verb, link back to the tool",
+          "source": "again"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "public-video-check",
+    "title": "Public video check",
+    "jtbd": "Paste a public YouTube video URL and return its oEmbed title, author, author URL, and thumbnail, or a not-found state for a channel URL, plus separate verdict, evidence, and unread-gap rows.",
+    "inputs": [
+      {
+        "id": "url",
+        "kind": "text",
+        "label": "Public video link",
+        "placeholder": "https://www.youtube.com/watch?v=…",
+        "required": true
+      }
+    ],
+    "output": {
+      "label": "Three rows",
+      "description": "Verdict, evidence, and unread gaps on separate rows."
+    },
+    "acceptance": [
+      {
+        "id": "watch-url",
+        "given": {
+          "url": "https://www.youtube.com/watch?v=dQw4w9wgxcq"
+        },
+        "expect": [
+          {
+            "kind": "non-empty"
+          },
+          {
+            "kind": "contains",
+            "value": "verdict"
+          },
+          {
+            "kind": "contains",
+            "value": "evidence"
+          },
+          {
+            "kind": "contains",
+            "value": "unread"
+          }
+        ]
+      },
+      {
+        "id": "channel-url",
+        "given": {
+          "url": "https://www.youtube.com/channel/UC_x5XG1OV2P6uZZ5FSM9Ttw"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "not found"
+          },
+          {
+            "kind": "not-contains",
+            "value": "earnings"
+          }
+        ]
+      },
+      {
+        "id": "empty-like",
+        "given": {
+          "url": "not a url"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Paste a public video link"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The check runs in the visitor's browser against the public oEmbed endpoint. The pasted URL is not stored by the free check."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Paste a public YouTube video URL and return its oEmbed title, author, author URL, and thumbnail, or a not-found state for a channel URL, plus separate verdict, evidence, and unread-gap rows."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","live_payment_keys"],"reviewPricing":true},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": null,
+  "assetPlan": [
+  {
+    "path": "/images/entities/checks-per-month.svg",
+    "subject": "Checks per month",
+    "purpose": "",
+    "alt": "Checks per month",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Checks per month",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/saved-channels.svg",
+    "subject": "Saved channels",
+    "purpose": "",
+    "alt": "Saved channels",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Saved channels",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/alert-emails-per-channel-per-month.svg",
+    "subject": "Alert emails per channel per month",
+    "purpose": "",
+    "alt": "Alert emails per channel per month",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Alert emails per channel per month",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/saves-per-month.svg",
+    "subject": "Saves per month",
+    "purpose": "",
+    "alt": "Saves per month",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Saves per month",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-input.svg",
+    "subject": "Input",
+    "purpose": "",
+    "alt": "Input",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-input",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-record.svg",
+    "subject": "Public record",
+    "purpose": "",
+    "alt": "Public record",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-record",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-account.svg",
+    "subject": "Account",
+    "purpose": "",
+    "alt": "Account",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-account",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#f4f1ea;--surface:#fffdf8;--text:#1c1915;--accent:#8a4b12;--secondary:#3d4f46;--on-accent:#fffaf3;--line:#d9d0c3;--radius:10px;--heading-font:\"Newsreader\",Georgia,serif;--font:\"Source Sans 3\",\"Segoe UI\",sans-serif;}html,body{background:var(--background);color:var(--text);font-family:var(--font);}h1,h2,h3{font-family:var(--heading-font);font-weight:600;letter-spacing:0;}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}",
+  "qualityData": {"cloudUploads":false,"retentionDays":0,"donation":false},
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "public-video-check"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Petrona:wght@400;700&display=swap"],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "Checker",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "VideoTrends",
+        "href": "/compare/videotrends/"
+      }
+    ]
+  },
+  {
+    "title": "Trust",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Refund",
+        "href": "/refund/"
+      }
+    ]
+  }
+],
+  "footerNote": "Youtube Monetization Checker is an independent site run by its owner. It is not affiliated with YouTube. A check is not a revenue estimate and not financial advice."
+}

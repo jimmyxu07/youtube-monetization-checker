@@ -1,0 +1,131 @@
+{
+  "title": "Youtube Monetization Checker privacy policy",
+  "description": "What Youtube Monetization Checker stores when you paste a public video URL, what Watch keeps after sign-in, and how to ask for deletion.",
+  "h1": "Privacy",
+  "heroText": "Youtube Monetization Checker is an independent site run by its owner. A public check reads a YouTube video link you paste and does not ask you to sign in to YouTube.",
+  "ctas": [
+    {
+      "label": "Ask about your data",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-a-check-reads",
+      "title": "What a public check reads",
+      "body": "The free check takes one public video URL and asks YouTube for that video's public title, author name, author URL, and thumbnail.",
+      "items": [
+        {
+          "title": "Nothing from your channel",
+          "body": "A pasted link is not a login. The check cannot read your subscriber count, retention rate, public watch hours, or private analytics."
+        },
+        {
+          "title": "A channel URL is not a video",
+          "body": "Paste a channel page and the check returns a not-found row, not a channel report."
+        },
+        {
+          "title": "Three result rows",
+          "body": "Each check returns a verdict row, an evidence row, and an unread-gap row. The gap names what a public page cannot show."
+        }
+      ]
+    },
+    {
+      "id": "what-we-keep",
+      "title": "What the site keeps",
+      "body": "A free check runs from the page you are on. Watch is the only plan that stores a channel list and sends alert email.",
+      "items": [
+        {
+          "title": "Free check",
+          "body": "The URL you paste is used to fetch that public video record. It is not added to a saved-channel list."
+        },
+        {
+          "title": "Watch",
+          "body": "After you sign in, Watch can store 25 saved channels and send 4 alert emails per channel each month."
+        },
+        {
+          "title": "Messages",
+          "body": "A note sent through the [contact form](/contact/) is kept so the owner can reply. Include the input and the result you expected."
+        },
+        {
+          "title": "Payments",
+          "body": "Stripe processes Watch charges. The site does not store your card number."
+        }
+      ]
+    },
+    {
+      "id": "cookies-and-choices",
+      "title": "Cookies and your choices",
+      "body": "Essential cookies keep a signed-in session and remember a billing choice. Optional cookies wait for the choice on the [cookie page](/cookies/).",
+      "items": [
+        {
+          "title": "Deletion",
+          "body": "Write through the contact form and name the address on the account, or the URL from a check you want removed."
+        },
+        {
+          "title": "YouTube's own policy",
+          "body": "Video pages you open on YouTube follow the [Google Privacy Policy](https://policies.google.com/privacy?hl=en). This site does not control that collection."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the checker read my YouTube account?",
+      "answer": "No. It reads the public title, author, author URL, and thumbnail for a video URL you paste. It cannot open your YouTube account or your Studio analytics."
+    },
+    {
+      "question": "How do I ask for my data to be deleted?",
+      "answer": "Use the contact form and include the email on the account, or the video URL from the check. The owner acts on that message. Do not put a card number in the note."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy",
+    "url": "https://site.example/privacy/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Youtube Monetization Checker",
+      "url": "https://site.example/"
+    },
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Privacy",
+        "url": "https://site.example/privacy/",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Youtube Monetization Checker",
+          "url": "https://site.example/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Youtube Monetization Checker",
+          "url": "https://site.example/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does the checker read my YouTube account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It reads the public title, author, author URL, and thumbnail for a video URL you paste. It cannot open your YouTube account or your Studio analytics."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I ask for my data to be deleted?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the contact form and include the email on the account, or the video URL from the check. The owner acts on that message. Do not put a card number in the note."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "title": "Youtube Monetization Checker: free public check",
+  "description": "Free youtube monetization checker. Paste a public video link and see the title, author, evidence, and what this page could not read. No sign-up.",
+  "h1": "Youtube monetization checker",
+  "heroText": "Paste a public video link. The check returns that video's title, author, author page, and thumbnail, or not found for a channel page link. Verdict, evidence, and unread gaps stay on separate rows. The verdict only covers those public facts. No account is needed for this check.",
+  "ctas": [
+    {
+      "label": "Check a public video",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See tracking plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Check a public video",
+      "body": "One public video link in, three rows out: verdict, evidence, and unread gaps.",
+      "items": [
+        {
+          "title": "A public video",
+          "body": "Title, author name, author page, and thumbnail come back when the link is a public video."
+        },
+        {
+          "title": "A channel page",
+          "body": "A channel page link comes back as not found. There is no video embed on that page to read."
+        },
+        {
+          "title": "Three rows",
+          "body": "Verdict, evidence, and unread gaps stay apart, so a gap is never written as a fact."
+        }
+      ]
+    },
+    {
+      "id": "what-it-checks",
+      "title": "What a sponsor can check here",
+      "body": "Use this before you pay a channel that says it already runs ads. The rows name public facts only. [YouTube Help](https://support.google.com/youtube/answer/72857) says money in the YouTube Partner Program includes advertising revenue from Watch Page ads and Shorts Feed ads, which is an ad revenue share, not a figure this page calculates.",
+      "items": [
+        {
+          "title": "Public video identity",
+          "body": "A public video link returns the title, the author, the author page, and the thumbnail you can quote in a brief."
+        },
+        {
+          "title": "Public ad placement",
+          "body": "YouTube describes Watch Page ads and Shorts Feed ads as advertising revenue. This check does not read whether a video carries a public ad placement."
+        },
+        {
+          "title": "What the verdict covers",
+          "body": "The verdict covers the title, author, author page, and thumbnail, or not found. It does not say ads are running."
+        },
+        {
+          "title": "Where to read the rules",
+          "body": "Partner Program rules, including the 1 February 2027 terms update, are on [YouTube Help](https://support.google.com/youtube/answer/72857), not on this page."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What this check cannot read",
+      "body": "Some numbers creators quote live only in their own account. This page marks those as unread instead of filling them in.",
+      "items": [
+        {
+          "title": "Watch time estimate",
+          "body": "A watch time estimate is not a public field on a video embed. Only the channel owner sees watch hours in YouTube Studio."
+        },
+        {
+          "title": "Shorts views",
+          "body": "Shorts views that count toward a separate Partner Program route are also in YouTube Studio, not on a public video embed."
+        },
+        {
+          "title": "Mixed signals",
+          "body": "When public facts disagree, the unread-gap row says mixed signals. The page does not pick a side."
+        },
+        {
+          "title": "Not YouTube",
+          "body": "Youtube Monetization Checker is an independent site run by its owner. It is not affiliated with YouTube."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Paste the video link",
+          "body": "Use a public watch link, not a channel home page."
+        },
+        {
+          "title": "Read the three rows",
+          "body": "Quote the evidence row. Leave the unread-gap row out of the brief."
+        },
+        {
+          "title": "Save it only if you will recheck",
+          "body": "Change emails for saved channels are on [Pricing](/pricing/). A side-by-side with another checker is on [VideoTrends](/compare/videotrends/)."
+        }
+      ]
+    },
+    {
+      "id": "again",
+      "title": "Again",
+      "body": "Paste the link and read the three rows."
+    },
+    {
+      "id": "why-three-rows",
+      "title": "Why the rows stay apart",
+      "body": "A sponsor brief fails when a missing number is written as if it were read. The three rows stop that.",
+      "items": [
+        {
+          "title": "Evidence is what came back",
+          "body": "For a public video, that is the title, author, author page, and thumbnail from the public embed."
+        },
+        {
+          "title": "A gap stays a gap",
+          "body": "Subscriber count, watch hours, and whether ads are serving stay in the unread-gap row."
+        },
+        {
+          "title": "A channel page is not a video",
+          "body": "There is no embed on a channel home page, so not found is the whole result, not a failed monetization read."
+        },
+        {
+          "title": "How to use it in a brief",
+          "body": "Quote the evidence row and say the unread row was not available. Do not turn either row into an earnings number."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Who is this youtube monetization checker for?",
+      "answer": "Brand and talent teams who need a public check before a sponsorship, and anyone verifying a claim that a channel already runs ads. It is not a revenue calculator and it does not open a creator account."
+    },
+    {
+      "question": "Why does a channel link come back as not found?",
+      "answer": "This check reads a public video link. A channel home page has no video embed to read, so the result is not found. Paste one public video from that channel and read the three rows."
+    },
+    {
+      "question": "Can I keep a channel and hear when something public changes?",
+      "answer": "Saving a channel and getting a change email is a paid plan, not part of the free check. Prices, what each plan includes, and how to cancel are on the [Pricing](/pricing/) page."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/#webpage",
+        "url": "https://site.example/",
+        "name": "Youtube Monetization Checker: free public check",
+        "description": "Free youtube monetization checker. Paste a public video link and see the title, author, evidence, and what this page could not read. No sign-up.",
+        "isPartOf": {
+          "@id": "https://site.example/#website"
+        },
+        "about": {
+          "@id": "https://site.example/#app"
+        },
+        "publisher": {
+          "@id": "https://site.example/#org"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://site.example/#website",
+        "name": "Youtube Monetization Checker",
+        "url": "https://site.example/",
+        "publisher": {
+          "@id": "https://site.example/#org"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#org",
+        "name": "Youtube Monetization Checker",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/#app",
+        "name": "Youtube Monetization Checker",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Paste a public YouTube video link and see the title, author, author page, and thumbnail, or not found for a channel page link, with verdict, evidence, and unread-gap rows.",
+        "url": "https://site.example/",
+        "publisher": {
+          "@id": "https://site.example/#org"
+        }
+      }
+    ]
+  }
+}
