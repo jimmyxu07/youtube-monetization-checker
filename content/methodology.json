@@ -2,7 +2,7 @@
   "title": "How Youtube Monetization Checker works",
   "description": "Paste one public video link. This page explains the oEmbed read, the three result rows, and why watch hours and Shorts views stay unread.",
   "h1": "How Youtube Monetization Checker works",
-  "heroText": "Paste one public video link. Use a watch URL, a youtu.be URL, or a shorts URL. Do not paste a channel home page. The free check is on the [home page](/): one link in, one public read back. This page is the method for that read — what your browser requests, how the result is split, and which channel facts stay unread. Run the check when the video link is in hand, then follow the sections in order before you quote it.",
+  "heroText": "Paste one public video link: a watch URL, a youtu.be URL, or a shorts URL, not a channel home page. The free check is on the [home page](/). This page is the method: one public request, three result rows, and the facts that stay unread.",
   "ctas": [
     {
       "label": "Run a public check",
@@ -18,106 +18,106 @@
     {
       "id": "live-oembed-read",
       "title": "One request to the public oEmbed endpoint",
-      "body": "The check is one live read, not a tour of the channel. After you paste the video link, your browser sends one request to YouTube's public oEmbed endpoint. That endpoint serves the public embed record for a video. This site does not add a second request for channel statistics. One request is the method: a fact that is not on that embed is not in this check. The rows are built only from that answer. Nothing in the interface sends a follow-up lookup while you wait, and the first response is not a preview of a richer file.\n\nA public video returns title, author name, author page, and thumbnail. Title names the video. Author name and author page name the channel identity on the embed; the author page is the page link returned with that name. Thumbnail is the image URL returned with the record. That payload is the whole successful read. It identifies a public video you chose. It is not a bundle you extend by leaving the tab open.\n\nA channel page returns not found because there is no video embed to read. Not found is the finished result for that paste, not a delayed video record and not a cue to wait for numbers. If you copied the channel home from the address bar, you asked this endpoint for a page it does not embed. Switch to a video link before you treat the result as identification. Do not cite not found as a ruling on ads.",
+      "body": "Your browser sends one request to YouTube's public oEmbed endpoint and builds the rows only from that answer. A fact that is not on that embed is not in this check. A public video returns title, author name, author page, and thumbnail. A channel page returns not found. That is the finished result, not a ruling on ads.",
       "items": [
         {
           "title": "Same request for every accepted video link",
-          "body": "Whichever accepted video form you pasted, the browser still sends one oEmbed request. The shape of the address does not select a second dataset. A short is still one video embed. It is not a prompt for a different endpoint, and it is not a lighter or deeper pass than a watch link to another public video."
+          "body": "A watch link, a youtu.be link, and a shorts link each send one oEmbed request. The address shape does not select a second dataset."
         },
         {
           "title": "Do not invent a video the visitor did not paste",
-          "body": "The check will not repair a channel home by guessing which upload you meant. A guessed video would put a title on the result that you never submitted. If you do not yet have a video link, open the channel in your own browser, choose one public video, and copy that video's link. Then start a new check. Editing the channel address in the box is not a documented way to produce an embed record."
+          "body": "The check will not guess an upload from a channel home. Copy one public video link and start a new check."
         }
       ]
     },
     {
       "id": "three-result-rows",
       "title": "Verdict, evidence, and the unread gap stay apart",
-      "body": "Verdict, evidence, and unread gaps stay in three separate rows. Verdict is what the public read supports. Evidence is what the endpoint returned. The unread-gap row is what this check did not get. A gap is never written as a fact, and a gap is never written as already monetized.\n\nKeep that split when the result moves into a sponsorship note. Quote evidence as fields received. Quote the verdict as the bound on what those fields support. Quote the gap only as unread. A note that keeps the first two rows and drops the third has edited the result. The person who reads the edit will fill the missing row with the seller's claim, and the fill will look as if the check had said it.\n\nThree rows are the choice that makes the pass citable. A single status word would hide which part was seen and which part was missing. The split is less convenient than a yes or no. The inconvenience is the point: a later reader can see which sentence is the result and which sentence is yours.",
+      "body": "Verdict is what the public read supports. Evidence is what the endpoint returned. The unread-gap row is what this check did not get, and it is never written as a fact or as already monetized. Quote all three. Dropping the gap lets a later reader fill it with the seller's claim.",
       "items": [
         {
           "title": "What to do with a yes-or-no form",
-          "body": "Some deal forms have one box for monetized or not. This result does not tick that box. Attach the three rows beside the form, or leave the box blank until you have a source that actually answers it. The form's convenience is not a finding, and forcing a tick rewrites the result into a shape this check does not produce."
+          "body": "This result does not tick a monetized box. Attach the three rows, or leave the box blank."
         },
         {
           "title": "What may share a sentence",
-          "body": "You may join verdict and evidence in one sentence when the sentence stays identification: this public video resolved, and this is the author page the embed named. The gap does not join that sentence. It stays its own lines, so a reader cannot mistake a missing field for a completed one."
+          "body": "Verdict and evidence may share a sentence when it stays identification. The gap stays on its own lines."
         }
       ]
     },
     {
       "id": "worked-example",
       "title": "From one pasted link to a note you can send",
-      "body": "Use a public video link you are willing to put in front of a colleague. On the home page, paste that link alone and run the free check. Do not wrap it in the email thread, and do not add a second link in the same pass. The input is the link. The output is the rows from that one request.\n\nRead the result downward, and copy in that order. First the evidence row: quote its strings as the endpoint returned them for this link. If the author name on the row differs from the name in the email signature, the row is the record this check will stand behind. The signature is not a field the request returned. Then copy the verdict row as identification of that public video. Then copy the unread-gap row unchanged, on its own lines.\n\nA note in that shape is the checked output. Stop when those three parts are in the note. You have finished the pass. You do not need a fourth paragraph to make the video's thumbnail look more decisive than the rows.\n\nIf the result is not found, do not draft a shorter version of the same note. Not found has no embed fields to quote. Open one public video, copy that video link, and run a separate check. Cite the check that returned an embed record. The failed paste is not identification with the names left blank.",
+      "body": "On the [home page](/), paste one public video link and run the free check. Copy evidence, then the verdict, then the unread-gap row unchanged. If the result is not found, there are no embed fields to quote. Run a separate check on one public video link.",
       "items": [
         {
           "title": "A note that matches the rows",
-          "body": "Pasted one public video link and ran the public check. Evidence is the embed record returned for that link. Verdict identifies that public video and stops at identification. The unread-gap row is copied as unread. Nothing was added after the rows."
+          "body": "Evidence is the embed record. Verdict stops at identification. The unread-gap row is copied as unread. Nothing was added after the rows."
         },
         {
           "title": "A note that cites the email instead",
-          "body": "Their email says the channel is already earning, and the video loaded, so we can sign. That note fails because the email is not the evidence row and the load is not a status. Keep the email in the thread if you need it, labeled as the seller's message. Send the rows beside it, not dissolved into it."
+          "body": "An email that says the channel is already earning is not the evidence row. Keep it labeled as the seller's message. Send the rows beside it."
         }
       ]
     },
     {
       "id": "subscriber-count-and-ad-placement",
       "title": "Subscriber count and ad placement stay unread",
-      "body": "Subscriber count stays unread. Public ad placement stays unread. They are not on the public embed. Identifying a video is not counting subscribers, and it is not seeing whether public ads are placed on that channel. The successful payload can be complete as an identification and still leave both of those facts out. Completeness means every embed field came back, not every question a sponsor might ask.\n\nSubscriber statistics need a key. They are not in this site's interface catalog, and they are not treated as connected. The boundary is the catalog, not a request that is still loading. This check never calls that keyed read. No control connects it later. Do not read a missing subscriber line as zero, and do not read it as a number this site chose to hide. There is no connected subscriber read to hide.\n\nPublic ad placement is off the evidence row for the same class of reason: the embed this browser request uses does not include it. An ad you remember from your own viewing was not returned by this request. The seller's description of ad formats was not returned either. Either may stay in the thread if you label it as memory or as the seller. Neither is moved onto the evidence row by being repeated.",
+      "body": "Subscriber count and public ad placement are not on the public embed. Identifying a video is not counting subscribers or seeing ads. A missing subscriber line is not zero. An ad you remember, or a seller's description of formats, stays labeled as memory or as the seller.",
       "items": [
         {
           "title": "A refresh is not a deeper pass",
-          "body": "Run the same video link again only if you think the first paste was the wrong link. The browser sends the same kind of public embed request again. It does not open the interface catalog, and it does not connect a keyed statistics read that the first pass left unconnected."
+          "body": "Running the same link again sends the same public embed request. It does not open a keyed statistics read."
         },
         {
           "title": "Keep a deck's subscriber figure in the deck's column",
-          "body": "If a media kit already prints a subscriber total, leave that total in the kit's column and name the kit as the source. This check's column stays unread. Side by side, a later reader can see two sources. One merged column will be quoted as if this site had counted the subscribers. It did not."
+          "body": "Leave a media-kit total in the kit's column and name the kit. This check's column stays unread."
         }
       ]
     },
     {
       "id": "watch-hours-and-shorts-views",
       "title": "Watch hours and Shorts views stay in Studio",
-      "body": "Watch hours stay unread. Shorts views stay unread. They live in YouTube Studio, not on a public video embed. This check does not open Studio, does not estimate ad revenue, and does not fill those gaps with estimates.\n\nAn estimate would turn the gap into a fact. A modeled hour total or a revenue range, placed next to the evidence row, gets quoted as if the endpoint had sent it. Readers do not reliably keep a modeled number distinct from a returned field once both sit in one paragraph. This method produces no model, so there is nothing behind the rows to reveal and nothing to tune. If a note about this check contains an ad-revenue figure, someone wrote that figure in. It is not a line the result omitted by accident.\n\nIf the deal needs Studio totals, ask the channel owner for an export and label the file as Studio. This page does not walk through that export, and a screenshot is not a read this check performed. The export is a second document from a second source. It does not rewrite the embed record, and it does not convert the unread-gap row into an approval. Keep the two documents in two places so a contract thread can still tell them apart.\n\nA shorts link does not open a side door. It can identify a public short. It still does not include that short's view count, the channel's Shorts views as Studio lists them, or the channel's watch hours under another name. Leaving those unread on a successful identification is what a successful identification looks like.",
+      "body": "Watch hours and Shorts views live in YouTube Studio, not on a public video embed. This check does not open Studio and does not fill the gap with an estimate. If the deal needs Studio totals, ask the channel owner for an export and label that file as Studio. A shorts link still does not include that short's view count or the channel's watch hours.",
       "items": [
         {
           "title": "Leave another tool's figure on that tool",
-          "body": "If a different checker printed an estimated hour total or a revenue range for the same channel, leave that figure on that site. Do not paste it into these rows, and do not cite it as something this check measured. This result has no estimate to reconcile with theirs. Merging the two creates a number neither page, read alone, is responsible for."
+          "body": "Leave another checker's hour total or revenue range on that site. This result has no estimate to reconcile with theirs."
         }
       ]
     },
     {
       "id": "mixed-signals",
       "title": "Mixed signals, independence, and no password",
-      "body": "When public facts disagree, the unread-gap row says mixed signals. That phrase is the finding. It means the public facts in front of the check did not line up into one story, so the row will not force one. Mixed signals is not a lean toward monetized, and it is not a lean away from it. Quote the phrase when it is the gap text. If the deal still needs a decision, write that decision as yours, after the row, not inside it. Do not replace the phrase with a percentage. The row did not produce one.\n\nThis site is independent and not affiliated with YouTube. A result here is not a YouTube approval, a YouTube rejection, or a reply from YouTube support. Do not forward the rows with YouTube named as the author. Name an independent public check. If the other party needs an official status, they need YouTube's own channels. This check does not send that request for them, and forwarding these rows does not start it.\n\nThe check does not ask for a password. Not the channel owner's password, and not a password presented as a way to confirm monetization. The input is the public video link. A page that prompts for a password is not this method. Leave it and start again from this site's home page.",
+      "body": "When public facts disagree, the unread-gap row says mixed signals. Quote that phrase. It is not a lean toward or away from monetized, and it is not a percentage. A decision you still need is yours, written after the row. This site is independent and not affiliated with YouTube. A result here is not a YouTube approval or a reply from YouTube support. Name an independent public check. The check does not ask for a password. The input is the public video link. A page that prompts for a password is not this method. Start again from the [home page](/).",
       "items": [
         {
           "title": "How to forward mixed signals",
-          "body": "Forward the gap row as written. A follow-up line that picks a side is your policy, not the check. Label it as your policy if you must decide before you have any source beyond the public read. Unlabeled, that line will be filed as if the gap row had resolved itself."
+          "body": "Forward the gap row as written. A follow-up line that picks a side is your policy, labeled as yours."
         }
       ]
     },
     {
       "id": "what-you-can-cite",
       "title": "Cite the oEmbed read and the unread gaps only",
-      "body": "Cite only the documented oEmbed read and the documented unread gaps. In a note, that means the embed fields returned on the pass you ran, and the gaps left unread, worded as gaps. If you did not run the pass, you do not yet have a citation. A planned check is not a result. A citation that adds a status the rows did not print is no longer a citation of this check, even if the added sentence uses a cautious verb.\n\nDo not present Partner Program threshold numbers as measured by this check. This check does not measure those thresholds. A figure from a help page, a contract, or another article keeps that source. If you place it near these rows, name the source in the same sentence. Without a name, readers treat the figure as something the oEmbed request calculated. This page does not print threshold figures, so there is no bar here to copy into the note as a measured result.\n\nDo not describe a dated change to partner paths as something this method confirmed. This check does not confirm an effective date, and this page does not state one. A future date added from memory, or from an article this site did not run, is not evidence from the read. Cut it, or move it to a sentence that names the piece the writer actually read. Currency is not a field the embed record returns.\n\nWhat you can defend is narrow, and narrow is why it holds. You ran a public video link. The embed record came back. The unread gaps stayed unread. That packet maps line by line to the result. A sentence that needs a threshold, a Studio total, or a calendar change does not map, so it stays out of the citation. Anyone who wants to see the same kind of read can run the same public link on the home page. They are asking the public endpoint again. They are not opening a richer file this page withheld.",
+      "body": "Cite only the embed fields returned on the pass you ran, and the gaps left unread. A planned check is not a result. Do not present Partner Program threshold numbers, a Studio total, a revenue figure, or a dated partner-path change as measured by this check. Name the other source in the same sentence, or leave it out. What holds is narrow: you ran a public video link, the embed record came back, and the unread gaps stayed unread. Anyone can run the same link on the [home page](/).",
       "items": [
         {
           "title": "A last pass over the note",
-          "body": "Before you send, mark a source on each sentence. Embed field or unread gap: this check. Threshold number, Studio total, revenue figure, or a calendar change: not this check. Sentences in the second group need a different source or they need to come out. That audit is yours. The checker will not append it to your email."
+          "body": "Mark a source on each sentence. Embed field or unread gap: this check. Anything else needs a different source or it comes out."
         }
       ]
     },
     {
       "id": "back-to-the-free-check",
       "title": "Run the free check, and keep saving on the pricing page",
-      "body": "Run the free public check on the [home page](/). Use the one video link you settled on, then write only the note the method allows. That pass is the whole free check. This site does not ask you to finish monetization in a second tool, and this page does not embed the checker again. When the rows are in your note, you are done with the read.\n\nIf you need channel saving, go only to the [pricing page](/pricing/). This page states no price. Do not infer a price, a limit, or a deeper data connection because saving exists. Saving is not described on this page, and it is not a bypass around unread gaps. Read the pricing page for the offer itself. Return to the home page when you have a video link to run."
+      "body": "Run the free public check on the [home page](/) with the one video link you settled on, then write only the note the method allows. This page does not embed the checker again. Channel saving is only on the [pricing page](/pricing/). This page states no price. Saving is not a bypass around unread gaps."
     }
   ],
   "faq": [
     {
       "question": "Who is this method for?",
-      "answer": "People checking someone else's public video before a sponsorship or similar deal, when they need a citable public read rather than a slogan. It is not the method for a person whose only question is ad revenue, and it is not a way into a channel owner's creator backend. Pasting your own video does not change the read into a backend export. It is still the public embed check."
+      "answer": "People checking someone else's public video before a sponsorship or similar deal, when they need a citable public read rather than a slogan. It is not a way into a channel owner's creator backend."
     },
     {
       "question": "Does the free check require an account on this site?",
@@ -125,7 +125,7 @@
     },
     {
       "question": "What if I only have a media kit?",
-      "answer": "A media kit, a screenshot, and a channel home are not inputs. Ask for one public video link, or open one public video and copy that link, then run the check on the link. Keep the kit labeled as the seller's material so it is not later mistaken for the evidence row."
+      "answer": "A media kit, a screenshot, and a channel home are not inputs. Run the check on one public video link, and keep the kit labeled as the seller's material."
     }
   ]
 }
