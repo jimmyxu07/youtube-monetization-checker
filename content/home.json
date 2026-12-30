@@ -38,7 +38,7 @@
     {
       "id": "limits",
       "title": "What this check cannot read",
-      "body": "Watch hours and Shorts views live in YouTube Studio, not on a video embed, so those rows stay unread. When public facts disagree, the unread-gap row says mixed signals and the page does not pick a side. Rechecking a saved channel, and a side-by-side with another checker, sit on [Pricing](/pricing/) and [VideoTrends](/compare/videotrends/).",
+      "body": "Watch hours and Shorts views live in YouTube Studio, not on a video embed, so those rows stay unread. When public facts disagree, the unread-gap row says mixed signals and the page does not pick a side. How the oEmbed read, the three rows, and those unread gaps work is on [How it works](/methodology/). Rechecking a saved channel, and a side-by-side with another checker, sit on [Pricing](/pricing/) and [VideoTrends](/compare/videotrends/).",
       "items": [
         {
           "title": "Not YouTube",

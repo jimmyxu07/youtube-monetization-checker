@@ -238,12 +238,27 @@
       "copyContractRef": "copy:7c6e518f576c960f73ed8bb70e54109c1b29e6888fe48a2bc8323c5ae70072d1",
       "verdict": "not_applicable",
       "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/methodology/",
+      "contentKey": "methodology",
+      "role": "guide",
+      "title": "How Youtube Monetization Checker works",
+      "description": "Paste one public video link. This page explains the oEmbed read, the three result rows, and why watch hours and Shorts views stay unread.",
+      "index": true,
+      "navLabel": "How it works",
+      "lastModified": "2026-12-30",
+      "canonical": "/methodology/"
     }
   ],
   "nav": [
     {
       "label": "Checker",
       "href": "/"
+    },
+    {
+      "label": "How it works",
+      "href": "/methodology/"
     },
     {
       "label": "Pricing",
@@ -783,6 +798,10 @@
         {
           "label": "Checker",
           "href": "/"
+        },
+        {
+          "label": "How it works",
+          "href": "/methodology/"
         },
         {
           "label": "Pricing",
