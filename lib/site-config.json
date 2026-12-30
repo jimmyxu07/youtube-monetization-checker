@@ -851,6 +851,8 @@
   },
   "analyticsTags": {
     "ga4": "G-LY6WNQXSL6",
+    "clarity": "100yb3fvfk2",
+    "gtm": "GTM-NVV55HH8",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "youtubemonetizationchecker.site"

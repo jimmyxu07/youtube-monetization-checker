@@ -295,6 +295,111 @@ function payMode(env) {
   return "setup";
 }
 
+const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
+const SERVER_ONLY = new Set([
+  "purchase",
+  "refund",
+  "paid_task",
+  "checkout_started",
+  "checkout_completed",
+  "checkout_expired",
+  "payment_failed",
+  "checkout_error",
+]);
+const PROP_KEYS = new Set([
+  "retry",
+  "probe",
+  "test",
+  "entrance",
+  "referrer",
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_content",
+  "reason",
+  "plan",
+  "plan_id",
+  "offer_id",
+  "variant",
+  "moment",
+  "landing",
+  "format",
+  "duration",
+  "outcome",
+  "ms",
+  "lane",
+  "site_version_id",
+]);
+
+function eventPrivacy(env) {
+  const mode = env.SHIPSITE_MEASUREMENT || env.RUNTIME_PRIVACY || "aggregate";
+  return mode === "session" || mode === "none" ? mode : "aggregate";
+}
+
+function shortProp(value) {
+  if (typeof value === "boolean") return value;
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  if (typeof value === "string") {
+    const text = value.trim();
+    if (!text || text.length > 80) return null;
+    return text;
+  }
+  return null;
+}
+
+function eventProps(raw, request, mode) {
+  const source = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+  const props = {};
+  for (const key of Object.keys(source)) {
+    if (!PROP_KEYS.has(key)) continue;
+    if (mode !== "session" && (key === "sid" || key === "attempt_id" || key === "landing")) continue;
+    const value = shortProp(source[key]);
+    if (value !== null) props[key] = value;
+  }
+  const probe =
+    request.headers.get("x-shipsite-probe") === "1" || request.headers.get("x-shipsite-qa-visit");
+  if (probe) props.probe = 1;
+  if (mode !== "session") {
+    delete props.sid;
+    delete props.attempt_id;
+    delete props.landing;
+  }
+  return props;
+}
+
+async function recordEvents(request, env) {
+  const mode = eventPrivacy(env);
+  if (mode === "none") return json({ ok: true, stored: 0 });
+  if (!env.DB) return json({ error: "unavailable" }, 503);
+  if (limited(request, "events", 120, 60 * 1000)) return json({ error: "rate_limited" }, 429);
+  const body = await readJson(request);
+  const rows = Array.isArray(body) ? body : body ? [body] : [];
+  if (!rows.length || rows.length > 20) return json({ error: "invalid_body" }, 400);
+  const occurredAt = new Date().toISOString();
+  const stored = [];
+  for (const row of rows) {
+    const name = typeof row?.name === "string" ? row.name.trim() : "";
+    const path = typeof row?.path === "string" ? row.path.trim() : "";
+    if (!EVENT_NAME.test(name) || !path.startsWith("/") || path.length > 200) {
+      return json({ error: "invalid_event" }, 400);
+    }
+    if (SERVER_ONLY.has(name)) return json({ error: "server_only" }, 400);
+    const props = eventProps(row.props, request, mode);
+    let sid = "";
+    if (mode === "session" && typeof row.sid === "string" && /^[a-f0-9]{16}$/.test(row.sid)) {
+      sid = row.sid;
+    }
+    const id = newId("evt_");
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)",
+    )
+      .bind(id, name, path, JSON.stringify(props), occurredAt, sid)
+      .run();
+    stored.push(id);
+  }
+  return json({ ok: true, stored: stored.length });
+}
+
 export async function handleApi(request, env) {
   const url = new URL(request.url);
   const path = url.pathname;
@@ -334,7 +439,7 @@ export async function handleApi(request, env) {
     });
   }
   if (path === "/api/_site/events" && request.method === "POST") {
-    return json({ ok: true });
+    return recordEvents(request, env);
   }
   // Accounts are off. The kit still probes this route on every page; an unbound
   // broker leaves it to us, and a 404 is a failed request. A boolean false says
