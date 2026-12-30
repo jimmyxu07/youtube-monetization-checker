@@ -74,6 +74,7 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-000e78a7-847-youtube-monetiz.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_000e78a7-847"
+SHIPSITE_MAIL_FORWARD_SHA256 = "bffebf10338242f518e77fea30f75625c86b92a4a6393043edf4e1e977f3a0f0"
 
 [[env.production.d1_databases]]
 binding = "DB"
