@@ -71,6 +71,64 @@ function salesClosed(request) {
   return json({ error: "sales_closed" }, 403);
 }
 
+const EVENT_NAME = /^[a-z][a-z0-9_]{0,63}$/;
+const SERVER_EVENT = /^(?:checkout_started|purchase|refund)$/;
+
+function eventId() {
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  let hex = "";
+  for (const byte of bytes) hex += HEX[byte >> 4] + HEX[byte & 15];
+  return "ev_" + hex;
+}
+
+function serverEventId() {
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  let hex = "";
+  for (const byte of bytes) hex += HEX[byte >> 4] + HEX[byte & 15];
+  return "evs_" + hex;
+}
+
+/** One shipsite_events row at the moment the event happens. Legacy site_events is left untouched. */
+export async function recordSiteEvent(env, { name, path, props, sid, server = false }) {
+  if (!env.DB || typeof name !== "string" || !EVENT_NAME.test(name)) return null;
+  const id = server ? serverEventId() : eventId();
+  const occurredAt = new Date().toISOString();
+  const propsText = JSON.stringify(props && typeof props === "object" ? props : {});
+  const page = typeof path === "string" && path.startsWith("/") ? path.slice(0, 512) : "/";
+  const visitor = typeof sid === "string" && /^[0-9a-f]{8,64}$/.test(sid) ? sid : null;
+  await env.DB.prepare(
+    "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)",
+  )
+    .bind(id, name, page, propsText, occurredAt, visitor)
+    .run();
+  return { id, name, path: page, occurred_at: occurredAt };
+}
+
+async function handleSiteEvent(request, env) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  if (limited(request, "events", 60, 60_000)) return json({ error: "rate_limited" }, 429);
+  if (!env.DB) return json({ error: "events_unavailable" }, 503);
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: "invalid_json" }, 400);
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "invalid_body" }, 400);
+  const name = typeof body.name === "string" ? body.name : "";
+  if (!EVENT_NAME.test(name) || SERVER_EVENT.test(name)) return json({ error: "invalid_name" }, 400);
+  const props = body.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
+  try {
+    const row = await recordSiteEvent(env, { name, path: body.path, props, sid: body.sid, server: false });
+    return json({ ok: true, id: row.id });
+  } catch (error) {
+    console.warn("shipsite_events_write_failed", error?.message ?? error);
+    return json({ error: "events_unavailable" }, 503);
+  }
+}
+
 async function sha256hex(value) {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
   const bytes = new Uint8Array(digest);
@@ -334,7 +392,7 @@ export async function handleApi(request, env) {
     });
   }
   if (path === "/api/_site/events" && request.method === "POST") {
-    return json({ ok: true });
+    return handleSiteEvent(request, env);
   }
   // Accounts are off. The kit still probes this route on every page; an unbound
   // broker leaves it to us, and a 404 is a failed request. A boolean false says
